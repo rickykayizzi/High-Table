@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#24122b">
+<title>Truth or Dare — No Limits (18+)</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,sans-serif}
+body{background:radial-gradient(ellipse at top,#3d2142 0%,#24122b 60%,#180b1e 100%);color:#f5ebe0}
+button,input,textarea{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.app{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.wrap{width:100%;max-width:430px}
+.card{border-radius:20px;padding:22px;box-shadow:0 20px 50px #0008;border:1px solid #d4af6a40;background:linear-gradient(160deg,#4a2650,#341c3d)}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#d4af6a}
+h1,h2{font-family:Georgia,serif;font-weight:400;margin:8px 0}
+h1{font-size:32px}h2{font-size:25px;line-height:1.3}
+.sub{font-size:13px;color:#d8c3d9;line-height:1.6}
+label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#d4af6a;margin:14px 0 6px}
+input[type=text],textarea{width:100%;padding:11px 12px;border-radius:9px;border:1px solid #d4af6a4d;background:#241329;color:#f5ebe0;outline:none;margin-bottom:6px}
+textarea{height:60px;resize:none}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{width:100%;padding:13px;border-radius:9px;border:1px solid #d4af6a59;background:#241329;color:#f5ebe0;font-weight:600}
+.btn.gold{background:#d4af6a;color:#2b1730;border:0}
+.btn.on{background:#d4af6a;color:#2b1730}
+.btn:disabled{opacity:.4}
+.btn:active{transform:scale(.98)}
+.divider{height:1px;margin:16px 0;background:linear-gradient(90deg,transparent,#d4af6a80,transparent)}
+.center{text-align:center}
+.small{font-size:11px;color:#a98baa;text-transform:uppercase;letter-spacing:1.5px}
+.badge{display:inline-block;border:1px solid #d4af6a59;color:#d4af6a;border-radius:20px;padding:6px 12px;font-size:10px;text-transform:uppercase;letter-spacing:1.5px;margin:3px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.choice{padding:22px 8px;border-radius:13px;background:#241329;border:1px solid #d4af6a70;color:#f5ebe0;font-size:19px;font-weight:bold}
+.choice span{display:block;font-size:32px;margin-bottom:8px}
+.ctext{background:#241329;border:1px solid #d4af6a50;padding:22px 16px;border-radius:14px;font:21px Georgia,serif;line-height:1.5;margin:16px 0}
+.actions{display:grid;gap:9px}
+.selected{font:28px Georgia,serif;color:#d4af6a;margin:12px 0}
+.list{max-height:200px;overflow:auto;background:#241329;border:1px solid #d4af6a33;border-radius:9px;padding:0 14px;margin:14px 0;text-align:left}
+.item{padding:10px 0;border-top:1px solid #d4af6a1a;font-size:13px;line-height:1.5}.item:first-child{border-top:0}
+.pr{display:flex;gap:6px;margin-bottom:6px}.pr input{margin:0}.pr button{width:42px;flex:none}
+.score{display:flex;justify-content:space-between;padding:7px 0;font-size:14px}
+/* BOTTLE */
+.ring{position:relative;width:300px;height:300px;margin:14px auto;border-radius:50%;border:2px dashed #d4af6a55;background:radial-gradient(#4a265088,transparent 70%)}
+.chip{position:absolute;transform:translate(-50%,-50%);background:#241329;border:1px solid #d4af6a80;color:#f5ebe0;border-radius:16px;padding:5px 9px;font-size:12px;white-space:nowrap;transition:.3s}
+.chip.hit{background:#d4af6a;color:#2b1730;transform:translate(-50%,-50%) scale(1.25);box-shadow:0 0 18px #d4af6a}
+.bottle{position:absolute;left:50%;top:50%;width:46px;height:130px;margin:-65px 0 0 -23px;transform-origin:50% 50%;transition:transform 4.6s cubic-bezier(.15,.6,.1,1);filter:drop-shadow(0 4px 6px #000a)}
+.over{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+@media(max-width:380px){.ring{transform:scale(.88)}}
+</style>
+</head>
+<body>
+<div class="app"><div class="wrap" id="app"></div></div>
+<script>
+const LV=["🌶 Warm-up","🔥 Spicy","💦 Filthy","😈 No Limits"];
+// {o} = another random player. Keep it consensual: anyone can skip or pause.
+const T=[
+["What's the most attractive thing about {o}?","What's the sexiest outfit you own and when did you last wear it?","Who here would you most want to slow dance with?","What's your best pick-up line, and has it ever worked?","Describe your ideal first kiss with someone in this room.","What's the flirtiest message you've ever sent?","Where on your body do you love being kissed most?"],
+["What's your biggest turn-on you're a little embarrassed about?","Have you ever had sex somewhere you could've been caught? Where?","Who in this room do you think kisses best? Why?","What's the dirtiest dream you've ever had?","What's the sexiest thing someone has ever whispered to you?","What's your favorite position and why?","Have you ever sent a nude you regretted? Tell us."],
+["What's your body count? Be honest.","Describe the best orgasm you've ever had.","What's the nastiest thing you've said during sex?","Do you prefer giving or receiving oral, and how good are you?","What's your kinkiest search history item right now?","Which person here would you hook up with if there were zero consequences?","What toy or item do you own that nobody knows about?"],
+["Describe your filthiest fantasy in full detail.","Where's the most reckless place you've had sex or gotten off?","What would you let {o} do to you for one night, no limits?","What's the kinkiest thing you've done and would do again?","Tell us exactly how you like to be touched when you're desperate.","What's one thing you've never told anyone you want in bed?","Who here has been in your fantasies, and what were they doing?"]];
+const D=[
+["Give {o} a slow, flirty 10-second neck kiss.","Whisper something seductive in {o}'s ear.","Hold eye contact with {o} for 30 seconds without laughing.","Give {o} a sensual shoulder massage for 30 seconds.","Do your sexiest walk across the room.","Let {o} feed you something, slowly.","Kiss {o}'s hand like you mean it."],
+["Give {o} a 20-second make-out (their consent first).","Sit on {o}'s lap and whisper what you'd do next.","Give {o} a lap dance for 30 seconds.","Let the group pick where you kiss {o} (cheek/neck/hand only).","Take off one item of clothing and keep it off for 2 turns.","Let {o} leave a hickey on you.","Do your best 'bedroom moan' for 10 seconds."],
+["Give {o} a deep, slow kiss while grabbing their ass.","Lick whipped cream or a drink off {o}'s collarbone.","Let {o} spank you five times.","Grind on {o} for 30 seconds while holding eye contact.","Remove your underwear without removing your pants and hand them over.","Describe step by step how you'd make {o} cum right now.","Take a body shot off {o}."],
+["Strip down to your underwear for the next 3 turns.","Blindfolded, let {o} choose what touches you for 30 seconds.","Give {o} a full-body, hands-everywhere massage for one minute.","Act out how you sound and look when you're about to cum.","Moan {o}'s name exactly like you would in bed.","Let {o} edge you over clothes for 30 seconds.","Tell {o} exactly what you want them to do to you tonight, in detail."]];
+const SPECIAL=[
+["👯 Double Dare","Both of you do this together: {d}"],
+["🗣 Truth for Two","Both {p} and {o} must answer: {t}"],
+["🎲 Wildcard","Answer this, then do this: {t} — then: {d}"],
+["🧠 Fantasy Builder","{p} describes a fantasy; {o} must act out a small, consensual part of it."],
+["⚡ Revenge Dare","{p} does a dare, then picks one for {o} to do right back: {d}"],
+["🤐 Silent Round","Do this without speaking a word: {d}"],
+["📱 Phone Challenge","Send a dirty text or voice note to {o} (or the group chat). Show it off: {t}"]];
+const PUN=["{o} invents a small punishment for {p} (consensual, group-approved).","{p} must give {o} a 15-second massage as penance."];
+const CHECK=["How's everyone feeling right now?","Anyone want to slow down or change the level?","Anyone need water, a break, or a topic change?"];
+const AFTER=["Hydrate and cuddle if you want to.","Check in: what was your favorite moment?","Anything you'd like more or less of next time?","Thank each other. Consent is sexy."];
+const S={stage:"setup",names:["","","" ],level:1,prog:true,round:20,skips:3,custom:"",adult:false,rot:0,turn:0,p:0,o:0,fav:[],hist:[],used:new Set(),spinning:false,pts:[],sk:[],rr:[]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const P=i=>S.pl[i];
+function lvl(){if(!S.prog)return S.level;const f=S.turn/S.round;return Math.min(S.level,f<.25?0:f<.5?1:f<.75?2:3)}
+function draw(type,l){
+ let pool=(type==="truth"?T:D)[l].slice();
+ S.cust.forEach(c=>{if(c.t===type)pool.push(c.x)});
+ let fresh=pool.filter(x=>!S.used.has(x));
+ if(!fresh.length){fresh=pool;}
+ const x=pick(fresh);S.used.add(x);return x;
+}
+function fill(s){return s.replace(/\{o\}/g,P(S.o)).replace(/\{p\}/g,P(S.p))}
+function setup(){
+ return `<div class="center"><div class="kicker">Adults only · 18+</div><h1>Truth or Dare 🍾</h1><p class="sub">2–10 players. Couples, friends, whoever's game. Everyone can skip or pause any time.</p></div>
+ <label>Players (${S.names.length}/10)</label>
+ ${S.names.map((n,i)=>`<div class="pr"><input type="text" data-n="${i}" value="${esc(n)}" placeholder="Player ${i+1}" maxlength="14">${S.names.length>2?`<button class="btn" data-rm="${i}">✕</button>`:""}</div>`).join("")}
+ ${S.names.length<10?`<button class="btn" id="add">+ Add player</button>`:""}
+ <label>Intensity</label>
+ <div class="row" style="flex-wrap:wrap">${LV.map((x,i)=>`<button class="btn ${S.level===i?"on":""}" style="flex:1 1 45%" data-lv="${i}">${x}</button>`).join("")}</div>
+ <label>Progressive (starts mild, ends at your chosen level)</label>
+ <button class="btn ${S.prog?"on":""}" id="prog">${S.prog?"ON — builds up automatically":"OFF — same level all game"}</button>
+ <label>Turns</label>
+ <div class="row">${[10,20,30].map(r=>`<button class="btn ${S.round===r?"on":""}" data-round="${r}">${r}</button>`).join("")}</div>
+ <label>Skips per player</label>
+ <div class="row">${[1,2,3,5].map(r=>`<button class="btn ${S.skips===r?"on":""}" data-sk="${r}">${r}</button>`).join("")}</div>
+ <label>Add your own (one per line, end with ? for a truth)</label>
+ <textarea id="cust" placeholder="Your custom truths and dares">${esc(S.custom)}</textarea>
+ <label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:12px"><input type="checkbox" id="adult" ${S.adult?"checked":""} style="width:auto"> Everyone playing is 18+ and consents to adult content</label>
+ <div class="divider"></div>
+ <button class="btn gold" id="start" ${S.adult?"":"disabled"}>START GAME</button>`;
+}
+function spinner(){
+ const n=S.pl.length,R=125;
+ const chips=S.pl.map((nm,i)=>{const a=i*2*Math.PI/n;return `<div class="chip ${S.hitDone&&S.p===i?"hit":""}" style="left:${150+R*Math.sin(a)}px;top:${150-R*Math.cos(a)}px">${esc(nm.slice(0,9))}</div>`}).join("");
+ return `<div class="center"><div class="small">Turn ${S.turn+1} of ${S.round} · ${LV[lvl()]}</div>
+ <div class="ring">${chips}
+ <svg class="bottle" id="bottle" viewBox="0 0 46 130" style="transform:rotate(${S.rot}deg)"><path d="M18 2h10v8c0 6 2 10 2 18l9 14c3 5 5 10 5 18v58c0 8-6 12-12 12H14C8 130 2 126 2 118V60c0-8 2-13 5-18l9-14c0-8 2-12 2-18z" fill="#2f7a4f" stroke="#d4af6a" stroke-width="2"/><rect x="6" y="64" width="34" height="34" rx="3" fill="#f5ebe0"/><text x="23" y="86" font-size="14" text-anchor="middle" fill="#a0243f">♥</text><rect x="17" y="0" width="12" height="5" fill="#d4af6a"/></svg></div>
+ <div class="selected" id="selected">${S.spinning?"Spinning…":S.hitDone?esc(P(S.p))+"!":"Ready?"}</div>
+ <button class="btn gold" id="spin" ${S.spinning?"disabled":""}>🍾 SPIN THE BOTTLE</button></div>`;
+}
+function choose(){
+ return `<div class="center"><div class="small">Turn ${S.turn+1} of ${S.round} · ${LV[lvl()]}</div><div style="font-size:32px;margin:10px">👑</div>
+ <div class="selected">${esc(P(S.p))}</div><p class="sub">Choose your fate — or let ${esc(P(S.o))} choose for you.</p>
+ <div class="choices"><button class="choice" id="truth" style="color:#d4af6a"><span>🤫</span>TRUTH</button><button class="choice" id="dare" style="color:#f2c9d4"><span>🔥</span>DARE</button></div>
+ <button class="btn" id="chosen">🎲 ${esc(P(S.o))} chooses for me</button></div>`;
+}
+function challenge(){
+ const c=S.ch,sk=S.sk[S.p],rr=S.rr[S.p];
+ return `<div class="center"><div class="small">Turn ${S.turn+1} of ${S.round} · ${LV[lvl()]}</div>
+ <div style="margin:10px"><span class="badge">${c.label}</span><span class="badge">${esc(P(S.p))}${c.withO?" + "+esc(P(S.o)):""}</span></div>
+ <div class="ctext">${esc(c.text)}</div>
+ ${c.type!=="truth"?`<button class="btn" id="timer" style="margin-bottom:9px">⏱ Start 30s timer</button>`:""}
+ <div class="actions">
+ <div class="row"><button class="btn gold" id="done">✓ DONE +1</button><button class="btn gold" id="hot">🔥 DONE + HOT +2</button></div>
+ <div class="row"><button class="btn" id="reroll" ${rr?"":"disabled"}>🔄 Reroll (${rr})</button><button class="btn" id="skip" ${sk?"":"disabled"}>↻ Skip (${sk})</button></div>
+ <button class="btn" id="fail">🥃 FAILED — take a shot</button>
+ <button class="btn" id="fav">☆ Save favorite</button></div>
+ <p class="sub" style="font-size:11px;margin-top:12px">Anyone can pause or say stop at any time. Never pressure anyone.</p></div>`;
+}
+function checkin(){return `<div class="center"><div style="font-size:36px">💬</div><h2>Check-in</h2><p class="sub" style="font-size:16px">${pick(CHECK)}</p><div class="divider"></div><button class="btn gold" id="go">Keep playing</button></div>`}
+function finished(){
+ const r=S.pl.map((n,i)=>({n,i,p:S.pts[i]})).sort((a,b)=>b.p-a.p),w=r[0],l=r[r.length-1];
+ return `<div class="center"><div style="font-size:42px">🏆</div><div class="kicker">Game over</div><h2>${esc(w.n)} wins!</h2>
+ ${r.map((x,i)=>`<div class="score"><span>${i+1}. ${esc(x.n)}</span><b style="color:#d4af6a">${x.p} pts${S.shots[x.i]?" · 🥃"+S.shots[x.i]:""}</b></div>`).join("")}
+ <div class="divider"></div>
+ <p class="sub">Final challenge: <b>${esc(l.n)}</b> does one last dare of <b>${esc(w.n)}</b>'s choosing (consent applies).</p>
+ ${S.fav.length?`<h2 style="font-size:19px">★ Favorites</h2><div class="list">${S.fav.map(f=>`<div class="item">${esc(f)}</div>`).join("")}</div>`:""}
+ <div class="divider"></div><h2 style="font-size:19px">Aftercare</h2><p class="sub">${pick(AFTER)}</p>
+ <button class="btn gold" id="restart">PLAY AGAIN</button></div>`;
+}
+function render(){
+ const m={setup,spinner,choose,challenge,checkin,finished};
+ const g=!["setup","finished"].includes(S.stage);
+ document.getElementById("app").innerHTML=`<div class="card">${m[S.stage]()}${g?`<button class="btn" id="pause" style="margin-top:14px;font-size:12px">⏸ PAUSE / SAFE WORD</button>`:""}</div>`;
+ bind();
+}
+function spin(){
+ if(S.spinning)return;S.spinning=true;S.hitDone=false;
+ S.p=Math.floor(Math.random()*S.pl.length);
+ do{S.o=Math.floor(Math.random()*S.pl.length)}while(S.o===S.p);
+ const n=S.pl.length,target=S.p*360/n,cur=((S.rot%360)+360)%360,delta=((target-cur)%360+360)%360;
+ S.rot+=1800+delta;
+ document.getElementById("bottle").style.transform=`rotate(${S.rot}deg)`;
+ document.getElementById("spin").disabled=true;
+ document.getElementById("selected").textContent="Spinning…";
+ setTimeout(()=>{S.spinning=false;S.hitDone=true;render();setTimeout(()=>{S.stage="choose";render()},1100)},4800);
+}
+function give(type){
+ const l=lvl();
+ if((S.turn+1)%4===0&&Math.random()<.8){
+  const sp=Math.random()<.2?["⚖ Punishment Round",pick(PUN)]:pick(SPECIAL);
+  const t=draw("truth",l),d=draw("dare",l);
+  const text=fill(sp[1].replace("{t}",t).replace("{d}",d));
+  S.ch={type:/Truth/.test(sp[0])?"truth":"dare",label:sp[0],text,withO:/Double|Truth for Two/.test(sp[0])};
+ }else{S.ch={type,label:type==="truth"?"🤫 TRUTH":"🔥 DARE",text:fill(draw(type,l))}}
+ S.stage="challenge";render();
+}
+function finish(done,pts){
+ S.hist.push({p:P(S.p),text:S.ch.text,done});S.pts[S.p]+=pts;
+ S.turn++;
+ if(S.turn>=S.round)S.stage="finished";
+ else if(S.turn%6===0)S.stage="checkin";
+ else{S.stage="spinner";S.hitDone=false}
+ render();
+}
+function bind(){
+ const $=id=>document.getElementById(id),on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+ document.querySelectorAll("[data-n]").forEach(i=>i.oninput=()=>S.names[+i.dataset.n]=i.value);
+ document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{S.names.splice(+b.dataset.rm,1);render()});
+ document.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{S.level=+b.dataset.lv;render()});
+ document.querySelectorAll("[data-round]").forEach(b=>b.onclick=()=>{S.round=+b.dataset.round;render()});
+ document.querySelectorAll("[data-sk]").forEach(b=>b.onclick=()=>{S.skips=+b.dataset.sk;render()});
+ const cu=$("cust");if(cu)cu.oninput=()=>S.custom=cu.value;
+ const ad=$("adult");if(ad)ad.onchange=()=>{S.adult=ad.checked;render()};
+ on("add",()=>{S.names.push("");render()});
+ on("prog",()=>{S.prog=!S.prog;render()});
+ on("start",()=>{
+  const pl=S.names.map((n,i)=>n.trim()||"Player "+(i+1));
+  if(new Set(pl.map(x=>x.toLowerCase())).size!==pl.length){alert("Please use different names.");return}
+  S.pl=pl;S.cust=S.custom.split("\n").map(x=>x.trim()).filter(Boolean).map(x=>({x,t:x.endsWith("?")?"truth":"dare"}));
+  S.pts=pl.map(()=>0);S.sk=pl.map(()=>S.skips);S.rr=pl.map(()=>1);S.shots=pl.map(()=>0);
+  S.turn=0;S.hist=[];S.fav=[];S.used=new Set();S.hitDone=false;S.stage="spinner";render();
+ });
+ on("spin",spin);
+ on("truth",()=>give("truth"));on("dare",()=>give("dare"));
+ on("chosen",()=>give(Math.random()<.5?"truth":"dare"));
+ on("done",()=>finish(true,1));on("hot",()=>finish(true,2));
+ on("skip",()=>{S.sk[S.p]--;finish(false,0)});
+ on("reroll",()=>{S.rr[S.p]--;give(S.ch.type==="truth"?"truth":"dare")});
+ on("fail",()=>{
+  S.shots[S.p]++;
+  const d=document.createElement("div");d.className="over";
+  d.innerHTML=`<div class="card center"><div style="font-size:48px">🥃</div><h2>Drink up, ${esc(P(S.p))}!</h2><p class="sub">Failed challenge = one shot. Water or any drink counts. Nobody should ever feel pressured to drink.</p><button class="btn gold" id="cont">Down it & continue</button></div>`;
+  document.body.appendChild(d);
+  d.querySelector("#cont").onclick=()=>{d.remove();finish(false,0)};
+ });
+ on("fav",()=>{if(!S.fav.includes(S.ch.text))S.fav.push(S.ch.text);$("fav").textContent="★ Saved"});
+ on("go",()=>{S.stage="spinner";S.hitDone=false;render()});
+ on("restart",()=>{S.stage="setup";render()});
+ on("timer",()=>{let t=30;const b=$("timer");b.disabled=true;const iv=setInterval(()=>{t--;b.textContent="⏱ "+t+"s";if(t<=0){clearInterval(iv);b.textContent="⏱ Time's up!"}},1000);b.textContent="⏱ 30s"});
+ on("pause",()=>{
+  const d=document.createElement("div");d.className="over";
+  d.innerHTML=`<div class="card center"><div style="font-size:36px">⏸</div><h2>Paused</h2><p class="sub">Everyone take a breath. Check in: are we all good? Change the level or end the game any time.</p><button class="btn gold" id="res" style="margin-bottom:9px">Resume</button><button class="btn" id="end">End game</button></div>`;
+  document.body.appendChild(d);
+  d.querySelector("#res").onclick=()=>d.remove();
+  d.querySelector("#end").onclick=()=>{d.remove();S.stage="finished";render()};
+ });
+}
+render();
+</script>
+</body>
+</html>
