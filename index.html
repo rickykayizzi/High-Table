@@ -1,254 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hightable — Discover Kampala's Best Experiences</title>
-<meta name="description" content="Discover Kampala's best events, restaurants, places, lifestyle experiences and stays with Hightable.">
-<meta name="theme-color" content="#fffaf0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>Hightable — Create Better. Grow Smarter.</title>
+<meta name="description" content="Practical creator tools and an AI-powered workspace for YouTube and music creators. Plan, create and grow with Hightable.">
 <style>
-:root{--cream:#fffaf0;--yellow:#ffd95a;--orange:#ff8145;--pink:#ffb8cb;--purple:#7554d8;--blue:#a9d8ff;--mint:#bcebd5;--ink:#202020;--muted:#6d6a67;--white:#fff;--border:rgba(32,32,32,.12);--radius:24px;--shadow:0 12px 35px rgba(32,32,32,.07)}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:100px}body{background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}.container{width:min(1180px,calc(100% - 40px));margin:auto}.section{padding:76px 0}.section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:30px}.eyebrow{display:inline-block;margin-bottom:10px;color:var(--purple);font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}h1,h2,h3{line-height:1.12;letter-spacing:-.04em}h1{font-size:clamp(2.7rem,6vw,5.4rem)}h2{font-size:clamp(2rem,4vw,3.2rem)}h3{font-size:1.25rem}.section-heading p{max-width:430px;color:var(--muted)}.text-link{display:inline-flex;align-items:center;gap:8px;font-weight:800;white-space:nowrap}.text-link:hover,.nav-links a:hover,.footer-column a:hover{color:var(--purple)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--white);font-weight:800;cursor:pointer;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn-light{background:var(--white);color:var(--ink);border-color:var(--white)}.btn-outline{background:transparent;color:var(--ink)}.btn-outline:hover{background:var(--white)}
-.site-header{position:sticky;top:0;z-index:1000;background:rgba(255,250,240,.96);border-bottom:1px solid var(--border);backdrop-filter:blur(14px)}.nav-wrap{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:28px}.logo{display:inline-flex;align-items:center;gap:9px;flex-shrink:0;font-size:1.65rem;font-weight:900;letter-spacing:-.07em}.logo-mark{display:grid;width:37px;height:37px;place-items:center;border-radius:12px;background:var(--yellow);font-size:1.3rem;letter-spacing:-.04em}.logo-dot{color:var(--orange)}.brand-logo{display:block;width:175px;height:auto;max-height:60px;object-fit:contain}.nav-links{display:flex;align-items:center;gap:25px;list-style:none}.nav-links a{color:#45413e;font-size:.91rem;font-weight:700}.nav-actions{display:flex;align-items:center;gap:12px}.menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--border);border-radius:50%;background:white;font-size:1.4rem;cursor:pointer}
-.hero{padding:54px 0 38px}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:44px}.hero-copy{padding:28px 0}.hero-label{display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:white;font-size:.8rem;font-weight:800}.hero-label span{width:9px;height:9px;border-radius:50%;background:#35ad77}.hero h1 span{color:var(--purple)}.hero-copy>p{max-width:520px;margin:22px 0 28px;color:var(--muted);font-size:1.08rem}.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}.hero-visual{position:relative;min-height:440px;display:grid;place-items:center;overflow:hidden;border-radius:34px;background:var(--yellow)}.hero-art{position:absolute;inset:0;display:grid;place-items:center;padding:28px}.hero-art-inner{position:relative;width:100%;max-width:420px;height:350px}.hero-circle{position:absolute;width:260px;height:260px;top:40px;left:50%;transform:translateX(-50%);border-radius:50%;background:var(--pink)}.hero-card{position:absolute;z-index:2;padding:19px;border:3px solid var(--ink);border-radius:20px;box-shadow:6px 7px 0 var(--ink)}.hero-card strong{display:block;font-size:1.2rem;line-height:1.15}.hero-card small{display:block;margin-top:7px;font-weight:700}.hero-card-one{top:35px;left:5px;width:175px;transform:rotate(-8deg);background:white}.hero-card-two{top:135px;right:0;width:180px;transform:rotate(7deg);background:var(--mint)}.hero-card-three{bottom:10px;left:45px;width:200px;transform:rotate(-4deg);background:var(--purple);color:white}.hero-spark{position:absolute;z-index:3;font-size:3rem;font-weight:900}.spark-one{top:0;right:38px;color:var(--orange)}.spark-two{bottom:5px;right:15px;color:var(--ink)}
-.search-panel{position:relative;z-index:5;display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:center;margin-top:34px;padding:14px;border:1px solid var(--border);border-radius:22px;background:white;box-shadow:var(--shadow)}.search-field{display:flex;flex-direction:column;gap:4px;padding:7px 15px}.search-field label{font-size:.75rem;font-weight:800}.search-field input,.search-field select{width:100%;min-height:28px;border:0;outline:none;background:transparent;color:var(--ink)}
-.category-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}.category-card{display:flex;min-height:155px;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:20px;border-radius:22px;transition:transform .2s}.category-card:hover{transform:translateY(-5px)}.category-icon{display:grid;width:49px;height:49px;place-items:center;border-radius:15px;background:rgba(255,255,255,.72);font-size:1.6rem}.category-card strong{font-size:1rem;line-height:1.25}.category-yellow{background:var(--yellow)}.category-pink{background:var(--pink)}.category-blue{background:var(--blue)}.category-mint{background:var(--mint)}.category-purple{background:#d5c8ff}.category-orange{background:#ffc29f}
-.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.experience-card{overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);background:white;transition:transform .2s,box-shadow .2s}.experience-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.card-image{position:relative;display:grid;min-height:225px;place-items:center;overflow:hidden;background:var(--pink)}.card-image img{width:100%;height:225px;object-fit:cover}.image-placeholder{width:100%;height:225px;display:grid;place-items:center;font-size:4rem}.placeholder-yellow{background:var(--yellow)}.placeholder-pink{background:var(--pink)}.placeholder-blue{background:var(--blue)}.placeholder-mint{background:var(--mint)}.placeholder-purple{background:#d5c8ff}.placeholder-orange{background:#ffc29f}.card-tag{position:absolute;top:15px;left:15px;padding:7px 12px;border-radius:999px;background:white;font-size:.73rem;font-weight:800}.card-body{padding:21px}.card-meta{display:flex;flex-wrap:wrap;gap:9px 15px;margin-bottom:11px;color:var(--muted);font-size:.8rem}.card-body h3{margin-bottom:9px}.card-body p{color:var(--muted);font-size:.91rem}.card-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}.card-footer strong{font-size:.94rem}.card-footer a{font-size:.85rem;font-weight:800}.events-section{background:#fff3d1}
-.catchups-section{background:var(--cream)}.catchups-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}.catchup-feature{position:relative;display:flex;min-height:380px;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:30px;border-radius:28px;background:var(--purple);color:white}.catchup-feature:before{position:absolute;inset:0;content:"";background:radial-gradient(circle at 75% 25%,rgba(255,217,90,.9),transparent 23%),radial-gradient(circle at 25% 35%,rgba(255,184,203,.9),transparent 30%)}.catchup-feature>*{position:relative;z-index:1}.catchup-feature h3{max-width:470px;margin:10px 0;font-size:clamp(1.8rem,4vw,3rem)}.catchup-feature p{max-width:430px}.catchup-list{display:grid;gap:15px}.catchup-item{display:flex;align-items:center;gap:16px;padding:17px;border:1px solid var(--border);border-radius:20px;background:white}.catchup-item-icon{display:grid;width:70px;height:70px;flex-shrink:0;place-items:center;border-radius:16px;background:var(--pink);font-size:1.8rem}.catchup-item:nth-child(2) .catchup-item-icon{background:var(--blue)}.catchup-item:nth-child(3) .catchup-item-icon{background:var(--mint)}.catchup-item p{margin-top:5px;color:var(--muted);font-size:.88rem}
-.places-section{background:#f0eaff}.lifestyle-banner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:38px;border-radius:30px;background:var(--pink)}.lifestyle-banner h2{margin-bottom:15px}.lifestyle-banner p{max-width:500px;margin-bottom:22px;color:#514047}.lifestyle-art{display:grid;min-height:260px;place-items:center;border-radius:24px;background:var(--yellow);font-size:clamp(5rem,12vw,9rem)}.stay-section{background:#e7f7ee}.organiser-section{padding:65px 0}.organiser-banner{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:45px;border-radius:30px;background:var(--ink);color:white}.organiser-banner h2{max-width:650px;margin-bottom:12px}.organiser-banner p{max-width:600px;color:#d6d2cf}
-.site-footer{padding:55px 0 25px;background:#f0e9dc}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px;padding-bottom:38px}.footer-about p{max-width:300px;margin-top:15px;color:var(--muted);font-size:.91rem}.footer-column h3{margin-bottom:16px;font-size:.95rem;letter-spacing:0}.footer-column ul{display:grid;gap:10px;list-style:none}.footer-column a{color:var(--muted);font-size:.9rem}.footer-bottom{display:flex;justify-content:space-between;gap:15px;padding-top:22px;border-top:1px solid var(--border);color:var(--muted);font-size:.82rem}
-@media(max-width:1000px){.nav-links{gap:15px}.nav-links a{font-size:.82rem}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-grid{gap:25px}.hero-visual{min-height:390px}}
-@media(max-width:760px){.container{width:min(calc(100% - 30px),600px)}.section{padding:55px 0}.nav-wrap{min-height:72px}.menu-toggle{display:grid;place-items:center}.nav-links{position:absolute;top:71px;left:0;right:0;display:none;align-items:stretch;gap:0;padding:12px 20px 22px;border-bottom:1px solid var(--border);background:var(--cream)}.nav-links.open{display:flex;flex-direction:column}.nav-links li a{display:block;padding:13px 0;font-size:1rem}.nav-actions .btn{display:none}.hero{padding-top:28px}.hero-grid{grid-template-columns:1fr}.hero-copy{padding:15px 0 0}.hero-visual{min-height:350px}.hero-art-inner{transform:scale(.88)}.search-panel{grid-template-columns:1fr;gap:5px;padding:12px}.search-field{border-bottom:1px solid var(--border)}.search-panel .btn{width:100%;margin-top:5px}.section-heading{align-items:flex-start;flex-direction:column;gap:12px}.card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card-image,.card-image img,.image-placeholder{min-height:170px;height:170px}.card-body{padding:15px}.card-body h3{font-size:1.05rem}.card-footer{align-items:flex-start;flex-direction:column}.catchups-grid,.lifestyle-banner{grid-template-columns:1fr}.catchup-feature{min-height:320px}.lifestyle-banner{padding:24px}.lifestyle-art{min-height:200px}.organiser-banner{align-items:flex-start;flex-direction:column;padding:30px}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}}
-@media(max-width:420px){.logo{font-size:1.4rem}.brand-logo{width:145px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-card{min-height:135px;padding:15px}.card-grid{grid-template-columns:1fr}.card-image,.card-image img,.image-placeholder{min-height:220px;height:220px}.footer-grid{grid-template-columns:1fr 1fr}.footer-bottom{flex-direction:column}}
+:root{--bg:#080d1b;--panel:#101a2d;--panel2:#142139;--line:#263650;--text:#f4f7fc;--muted:#aab7ca;--yellow:#ffd447;--red:#ff555d;--blue:#72b7ff;--green:#5cdda7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 0%,#182746 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,92%);margin:auto}.top{position:sticky;top:0;z-index:20;background:#080d1beF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:23px;font-weight:900;letter-spacing:-1px}.brand b{color:var(--yellow)}.navlinks{display:flex;gap:20px;align-items:center}.navlinks a{color:var(--muted);text-decoration:none}.navlinks a:hover{color:var(--yellow)}.pill{border:1px solid #66551e;color:var(--yellow);padding:8px 13px;border-radius:30px;font-size:13px}.hero{padding:66px 0 38px;display:grid;grid-template-columns:1.3fr .7fr;gap:35px;align-items:center}.eyebrow{color:var(--yellow);font-weight:750;letter-spacing:.12em;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-2.5px;margin:14px 0}.hero h1 span{color:var(--yellow)}.hero p{color:var(--muted);font-size:17px;max-width:650px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;background:var(--yellow);color:#171717}.btn.secondary{background:#1a2941;color:var(--text);border:1px solid var(--line)}.hero-card,.card{background:linear-gradient(145deg,#14223a,#0e1729);border:1px solid var(--line);border-radius:20px;padding:22px}.hero-card strong{font-size:19px}.hero-card li{color:var(--muted);margin:9px 0}.section{padding:38px 0}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:20px}.section h2{font-size:30px;letter-spacing:-.8px;margin:5px 0}.muted{color:var(--muted)}.brain{border:1px solid #65551e;background:linear-gradient(140deg,#18243b,#121a2a 65%,#292313);border-radius:22px;padding:25px}.brain-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-weight:700;font-size:13px;color:#dce5f2}input,textarea,select{width:100%;background:#091323;color:var(--text);border:1px solid #344660;border-radius:10px;padding:12px;outline:none}textarea{min-height:105px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--yellow)}.help{font-size:12px;color:var(--muted)}.result{white-space:pre-wrap;background:#08111f;border:1px solid var(--line);padding:18px;border-radius:13px;min-height:80px;color:#e8eef8;overflow-wrap:anywhere}.status{font-size:13px;color:var(--muted);min-height:22px}.toolgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.toolcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.toolcard .icon{font-size:25px}.toolcard h3{margin:8px 0 3px}.toolcard p{color:var(--muted);font-size:13px;min-height:40px}.toolcard button{background:#1b2a43;border:1px solid #344660;color:var(--text);padding:9px 11px;border-radius:9px;font-weight:700}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.calc-output{font-size:24px;font-weight:850;color:var(--yellow);padding:12px 0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:18px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);margin-top:35px}.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}
+@media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:42px}.brain-grid,.two{grid-template-columns:1fr}.field.full{grid-column:auto}.toolgrid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.section-head{display:block}.hero-card{max-width:none}}
 </style>
 </head>
 <body>
-<header class="site-header">
-  <div class="container nav-wrap">
-    <a class="logo" href="/" aria-label="Hightable homepage">
-      <span class="logo-mark">H</span>
-      <span>hightable<span class="logo-dot">.</span></span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#events">Events</a></li>
-      <li><a href="#places">Places</a></li>
-      <li><a href="#catchups">Catch-ups</a></li>
-      <li><a href="#lifestyle">Lifestyle</a></li>
-<li><a href="#games">Games 🍾</a></li>
-      <li><a href="#stays">Stays</a></li>
-    </ul>
-    <div class="nav-actions"><a class="btn" href="#organisers">List your business ↗</a></div>
-  </div>
-</header>
+<header class="top"><div class="wrap nav"><a class="brand" href="#" style="color:inherit;text-decoration:none">H<span style="color:var(--yellow)">i</span>ghtable<b>.</b></a><nav class="navlinks"><a href="#brain">Creator AI</a><a href="#tools">Free tools</a><a href="#start">Start here</a><a href="#how">How it works</a></nav><span class="pill">CREATE BETTER · GROW SMARTER</span></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">✦ Made for creators at every level</div><h1>Make better content.<br><span>Grow with purpose.</span></h1><p>One practical workspace for YouTube creators and music makers. Turn rough ideas into useful content, prepare your uploads and understand your growth — without complicated setup.</p><div class="actions"><a class="btn" href="#brain" style="text-decoration:none">Open Creator Brain →</a><a class="btn secondary" href="#tools" style="text-decoration:none">Explore free tools</a></div></div><aside class="hero-card"><strong>Your creator workspace</strong><p class="muted">CREATE · GROW · LEARN</p><ul><li>✦ Think through ideas with AI</li><li>✦ Build titles, scripts and upload packs</li><li>✦ Plan your channel and track watch hours</li><li>✦ Create music concepts and Suno prompts</li></ul></aside></section>
 
-<main>
-<section class="section" id="games" style="background:#ffe3ec">
-  <div class="container">
-    <div class="section-heading">
-      <div><span class="eyebrow">Game night</span><h2>Play something.</h2></div>
-      <p>Adults-only party games for date nights and group hangouts.</p>
-    </div>
-    <div class="card-grid">
-      <article class="experience-card searchable-card" data-category="lifestyle">
-        <div class="card-image">
-          <div class="image-placeholder placeholder-pink">🍾</div>
-          <span class="card-tag">18+ only</span>
-        </div>
-        <div class="card-body">
-          <div class="card-meta"><span>👥 2–10 players</span><span>🔥 4 intensity levels</span></div>
-          <h3>Truth or Dare: No Limits</h3>
-          <p>Spin the bottle, pick truth or dare, and see how far the night goes. Skips and a pause button are built in.</p>
-          <div class="card-footer">
-            <strong>Free to play</strong>
-            <a href="truth-or-dare-extreme.html" target="_blank" rel="noopener">Play now ↗</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-<section class="hero">
-  <div class="container">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="hero-label"><span></span>Your guide to Kampala</div>
-        <h1>Find your next <span>great experience.</span></h1>
-        <p>From exciting events and hidden gems to great food, weekend getaways and lifestyle experiences, discover what's happening around you with Hightable.</p>
-        <div class="hero-buttons">
-          <a href="#events" class="btn">Explore experiences ↗</a>
-          <a href="#places" class="btn btn-outline">Discover places</a>
-        </div>
-      </div>
-      <div class="hero-visual" aria-label="Discover experiences around Kampala">
-        <div class="hero-art"><div class="hero-art-inner">
-          <div class="hero-circle"></div>
-          <div class="hero-card hero-card-one"><strong>Good times.</strong><small>Find your next event ✨</small></div>
-          <div class="hero-card hero-card-two"><strong>New places.</strong><small>Explore somewhere new 📍</small></div>
-          <div class="hero-card hero-card-three"><strong>Better weekends.</strong><small>Make every moment count.</small></div>
-          <span class="hero-spark spark-one">✳</span><span class="hero-spark spark-two">✦</span>
-        </div></div>
-      </div>
-    </div>
-    <form class="search-panel" id="experienceSearch">
-      <div class="search-field"><label for="searchQuery">What are you looking for?</label><input type="search" id="searchQuery" placeholder="Events, restaurants, experiences..."></div>
-      <div class="search-field"><label for="searchCategory">Explore a category</label><select id="searchCategory"><option value="all">Everything</option><option value="event">Events</option><option value="place">Places</option><option value="lifestyle">Lifestyle</option><option value="stay">Stays</option></select></div>
-      <button class="btn" type="submit">Discover ↗</button>
-    </form>
-  </div>
-</section>
+<section class="section" id="brain"><div class="section-head"><div><div class="eyebrow">✦ Your creative partner</div><h2>Hightable Creator Brain</h2><div class="muted">Tell it what you're making. Get a useful first draft, then refine it.</div></div><span class="pill">AI POWERED</span></div>
+<div class="brain"><div class="brain-grid">
+<div class="field"><label for="task">What do you want help with?</label><select id="task"><option value="complete">Build a complete content package</option><option value="ideas">Find strong video ideas</option><option value="script">Write a video script</option><option value="titles">Create and critique titles</option><option value="thumbnail">Develop thumbnail concepts</option><option value="description">Write a YouTube description</option><option value="seo">SEO, keywords and tags</option><option value="outline">Build a video outline</option><option value="chapters">Create video chapters</option><option value="analytics">Analyse channel performance</option><option value="watchhours">Plan watch-hour growth</option><option value="planner">Create a content calendar</option><option value="business">Creator business and monetisation</option><option value="song">Develop a song concept</option><option value="lyrics">Write song lyrics</option><option value="suno">Create a Suno prompt</option><option value="release">Prepare a music release package</option></select></div>
+<div class="field"><label for="audience">Who is this for?</label><input id="audience" placeholder="e.g. African budget-phone buyers"></div>
+<div class="field full"><label for="prompt">Your idea, topic or request</label><textarea id="prompt" placeholder="Be specific. Include what you're trying to achieve, what you already know and any details the AI should respect."></textarea></div>
+<div class="field"><label for="niche">Channel / niche (optional)</label><input id="niche" placeholder="e.g. budget smartphone reviews"></div>
+<div class="field"><label for="style">Preferred style</label><select id="style"><option>Clear, practical and conversational</option><option>Professional and analytical</option><option>Friendly beginner explanation</option><option>Curious and high-retention</option><option>Calm and trustworthy</option></select></div>
+<div class="field full"><label for="context">Facts, specs or extra context (optional)</label><textarea id="context" placeholder="Add verified facts, product specifications, analytics, duration, budget or other constraints."></textarea></div>
+<div class="field full"><button class="btn" id="generate">Generate inside Hightable ✨</button><div class="status" id="status" role="status">AI is connected through Hightable's server. No visitor API key required.</div></div>
+<div class="field full"><label>Hightable's result</label><div class="result" id="result">Your generated work will appear here.</div><div class="actions"><button class="btn secondary" id="copy">Copy result</button><button class="btn secondary" id="download">Download .txt</button><button class="btn secondary" id="clear">Clear</button></div></div>
+</div></div><p class="small">AI availability depends on the server's free usage allowance. Avoid entering passwords, private customer information or other sensitive data.</p></section>
 
-<section class="section" id="categories">
-  <div class="container">
-    <div class="section-heading"><div><span class="eyebrow">Explore Hightable</span><h2>What are we doing?</h2></div><p>Whatever your mood, find something worth stepping out for.</p></div>
-    <div class="category-grid">
-      <a href="#events" class="category-card category-yellow"><span class="category-icon">🎉</span><strong>Events & parties</strong></a>
-      <a href="#places" class="category-card category-pink"><span class="category-icon">🍽️</span><strong>Food & restaurants</strong></a>
-      <a href="#catchups" class="category-card category-blue"><span class="category-icon">☕</span><strong>Catch-ups & hangouts</strong></a>
-      <a href="#lifestyle" class="category-card category-mint"><span class="category-icon">✨</span><strong>Lifestyle & experiences</strong></a>
-      <a href="#stays" class="category-card category-purple"><span class="category-icon">🛏️</span><strong>Stays & getaways</strong></a>
-      <a href="#organisers" class="category-card category-orange"><span class="category-icon">📣</span><strong>Promote your business</strong></a>
-    </div>
-  </div>
-</section>
+<section class="section" id="tools"><div class="eyebrow">✦ Useful tools</div><h2>Small tools. Real jobs.</h2><p class="muted">Quick browser tools for common creator tasks. These run on your device.</p><div class="toolgrid">
+<article class="toolcard"><div class="icon">🖼️</div><h3>Thumbnail downloader</h3><p>Load a YouTube thumbnail from a video link.</p><button onclick="openTool('thumb')">Open tool →</button></article>
+<article class="toolcard"><div class="icon">🔤</div><h3>Title counter</h3><p>Check title length and keep it readable.</p><button onclick="openTool('title')">Open tool →</button></article>
+<article class="toolcard"><div class="icon">#️⃣</div><h3>Hashtag helper</h3><p>Turn topic words into clean hashtags.</p><button onclick="openTool('hash')">Open tool →</button></article>
+<article class="toolcard"><div class="icon">⌛</div><h3>Watch-hours calculator</h3><p>Estimate views needed for a watch-hour goal.</p><button onclick="openTool('hours')">Open tool →</button></article>
+<article class="toolcard"><div class="icon">💰</div><h3>Revenue estimator</h3><p>Estimate revenue using your own RPM assumption.</p><button onclick="openTool('revenue')">Open tool →</button></article>
+<article class="toolcard"><div class="icon">⏱️</div><h3>Duration calculator</h3><p>Add video segment durations together.</p><button onclick="openTool('duration')">Open tool →</button></article>
+<article class="toolcard"><div class="icon">📦</div><h3>File size converter</h3><p>Convert MB and GB for upload planning.</p><button onclick="openTool('size')">Open tool →</button></article>
+<article class="toolcard"><div class="icon">🗓️</div><h3>Upload planner</h3><p>Save a simple publishing checklist in this browser.</p><button onclick="openTool('plannerLocal')">Open tool →</button></article>
+</div></section>
 
-<section class="section events-section" id="events">
-  <div class="container">
-    <div class="section-heading"><div><span class="eyebrow">Make a plan</span><h2>What's happening?</h2></div><a class="text-link" href="#organisers">Submit an event ↗</a></div>
-    <div class="card-grid">
-      <article class="experience-card searchable-card" data-category="event"><div class="card-image"><div class="image-placeholder placeholder-purple">🎶</div><span class="card-tag">Music & nightlife</span></div><div class="card-body"><div class="card-meta"><span>📍 Kampala</span><span>📅 Upcoming</span></div><h3>Live Music & Nightlife</h3><p>Find live performances, DJ sessions and nights worth getting dressed up for.</p><div class="card-footer"><strong>Find your next night out</strong><a href="#organisers">Explore ↗</a></div></div></article>
-      <article class="experience-card searchable-card" data-category="event"><div class="card-image"><div class="image-placeholder placeholder-orange">🎨</div><span class="card-tag">Arts & culture</span></div><div class="card-body"><div class="card-meta"><span>📍 Kampala</span><span>🎭 Culture</span></div><h3>Arts, Culture & Pop-ups</h3><p>Discover creative gatherings, exhibitions, pop-up markets and local talent.</p><div class="card-footer"><strong>Discover something different</strong><a href="#organisers">Explore ↗</a></div></div></article>
-      <article class="experience-card searchable-card" data-category="event"><div class="card-image"><div class="image-placeholder placeholder-blue">⚽</div><span class="card-tag">Community</span></div><div class="card-body"><div class="card-meta"><span>📍 Kampala</span><span>🤝 Meet people</span></div><h3>Sports & Social Events</h3><p>Find sporting activities, community events and new ways to connect.</p><div class="card-footer"><strong>Get out and get involved</strong><a href="#organisers">Explore ↗</a></div></div></article>
-    </div>
-  </div>
-</section>
+<section class="section" id="toolbox"><div class="card"><div class="section-head"><div><div class="eyebrow">QUICK TOOL</div><h2 id="toolTitle">Choose a tool above</h2><div class="muted" id="toolDesc">Your selected tool will appear here.</div></div></div><div id="toolBody" class="muted">Tap Open tool on any card.</div></div></section>
 
-<section class="section catchups-section" id="catchups">
-  <div class="container">
-    <div class="section-heading"><div><span class="eyebrow">The good-life guide</span><h2>Catch-ups & good times.</h2></div><p>Find the right setting for conversations, celebrations and memorable moments.</p></div>
-    <div class="catchups-grid">
-      <article class="catchup-feature"><span class="eyebrow" style="color:var(--yellow)">Your next favourite spot</span><h3>Good conversations deserve great places.</h3><p>From relaxed coffee dates to lively evenings with friends, discover places that fit your mood.</p><div style="margin-top:22px"><a href="#places" class="btn btn-light">Find your spot ↗</a></div></article>
-      <div class="catchup-list">
-        <article class="catchup-item searchable-card" data-category="place"><div class="catchup-item-icon">☕</div><div><h3>Coffee & conversations</h3><p>For easy mornings, dates and relaxed catch-ups.</p></div></article>
-        <article class="catchup-item searchable-card" data-category="place"><div class="catchup-item-icon">🍹</div><div><h3>After-work hangouts</h3><p>Find a setting for unwinding after a long day.</p></div></article>
-        <article class="catchup-item searchable-card" data-category="lifestyle"><div class="catchup-item-icon">🥂</div><div><h3>Celebrations & special moments</h3><p>Ideas for birthdays, reunions and memorable days.</p></div></article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section places-section" id="places">
-  <div class="container">
-    <div class="section-heading"><div><span class="eyebrow">Explore your city</span><h2>Places worth discovering.</h2></div><a class="text-link" href="#organisers">Recommend a place ↗</a></div>
-    <div class="card-grid">
-      <article class="experience-card searchable-card" data-category="place"><div class="card-image"><div class="image-placeholder placeholder-yellow">🍽️</div><span class="card-tag">Food & dining</span></div><div class="card-body"><div class="card-meta"><span>📍 Kampala</span><span>🍴 Dining</span></div><h3>Restaurants & Food Spots</h3><p>Discover places to enjoy local favourites, new flavours and memorable meals.</p><div class="card-footer"><strong>Find somewhere to eat</strong><a href="#organisers">Discover ↗</a></div></div></article>
-      <article class="experience-card searchable-card" data-category="place"><div class="card-image"><div class="image-placeholder placeholder-pink">🌇</div><span class="card-tag">Views & ambience</span></div><div class="card-body"><div class="card-meta"><span>📍 Kampala</span><span>✨ Atmosphere</span></div><h3>Rooftops & Lounges</h3><p>Explore places for sunset views, evening conversations and relaxed outings.</p><div class="card-footer"><strong>Find your atmosphere</strong><a href="#organisers">Discover ↗</a></div></div></article>
-      <article class="experience-card searchable-card" data-category="place"><div class="card-image"><div class="image-placeholder placeholder-mint">🌿</div><span class="card-tag">Relax & recharge</span></div><div class="card-body"><div class="card-meta"><span>📍 Kampala & beyond</span><span>🌱 Relaxation</span></div><h3>Quiet Escapes</h3><p>Find peaceful corners, gardens and places to take a break from the everyday rush.</p><div class="card-footer"><strong>Take a breather</strong><a href="#stays">Discover ↗</a></div></div></article>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="lifestyle">
-  <div class="container">
-    <div class="lifestyle-banner">
-      <div><span class="eyebrow">Live a little</span><h2>Make room for new experiences.</h2><p>Discover activities, creative experiences and fresh ideas for making the most of your free time.</p><a href="#organisers" class="btn">Explore lifestyle ↗</a></div>
-      <div class="lifestyle-art" aria-hidden="true">✨🌸</div>
-    </div>
-  </div>
-</section>
-
-<section class="section stay-section" id="stays">
-  <div class="container">
-    <div class="section-heading"><div><span class="eyebrow">Take a break</span><h2>Stays & getaways.</h2></div><p>Find inspiration for a night away, a weekend escape or a change of scenery.</p></div>
-    <div class="card-grid">
-      <article class="experience-card searchable-card" data-category="stay"><div class="card-image"><div class="image-placeholder placeholder-blue">🏡</div><span class="card-tag">Weekend escape</span></div><div class="card-body"><div class="card-meta"><span>🌿 Relaxation</span><span>🛏️ Stays</span></div><h3>Getaway Inspiration</h3><p>Explore ideas for refreshing breaks and memorable weekends away.</p><div class="card-footer"><strong>Plan a change of scene</strong><a href="#organisers">Discover ↗</a></div></div></article>
-      <article class="experience-card searchable-card" data-category="stay"><div class="card-image"><div class="image-placeholder placeholder-pink">🛎️</div><span class="card-tag">Comfort & style</span></div><div class="card-body"><div class="card-meta"><span>✨ Special moments</span><span>🏨 Accommodation</span></div><h3>Places to Stay</h3><p>Get ideas for comfortable stays, celebrations and special occasions.</p><div class="card-footer"><strong>Find your stay</strong><a href="#organisers">Discover ↗</a></div></div></article>
-      <article class="experience-card searchable-card" data-category="stay"><div class="card-image"><div class="image-placeholder placeholder-orange">🌅</div><span class="card-tag">Explore beyond</span></div><div class="card-body"><div class="card-meta"><span>🗺️ Get inspired</span><span>🚗 Travel</span></div><h3>Explore Beyond Kampala</h3><p>Start planning your next local adventure and discover somewhere new.</p><div class="card-footer"><strong>Find your next escape</strong><a href="#organisers">Discover ↗</a></div></div></article>
-    </div>
-  </div>
-</section>
-
-<section class="organiser-section" id="organisers">
-  <div class="container">
-    <div class="organiser-banner">
-      <div><span class="eyebrow" style="color:var(--yellow)">For organisers & businesses</span><h2>Have something worth discovering?</h2><p>Put your event, venue or experience in front of people looking for their next great plan.</p></div>
-      <a class="btn btn-light" href="mailto:hello@hightable.site?subject=Listing%20on%20Hightable">Get in touch ↗</a>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-about">
-        <a class="logo" href="/" aria-label="Hightable homepage"><span class="logo-mark">H</span><span>hightable<span class="logo-dot">.</span></span></a>
-        <p>Your guide to Kampala's events, places, food, lifestyle experiences and getaways.</p>
-      </div>
-      <div class="footer-column"><h3>Discover</h3><ul><li><a href="#events">Events</a></li><li><a href="#places">Places</a></li><li><a href="#catchups">Catch-ups</a></li><li><a href="#lifestyle">Lifestyle</a></li><li><a href="#stays">Stays</a></li></ul></div>
-      <div class="footer-column"><h3>For business</h3><ul><li><a href="#organisers">List an event</a></li><li><a href="#organisers">List a venue</a></li><li><a href="mailto:hello@hightable.site">Contact us</a></li></ul></div>
-      <div class="footer-column"><h3>Hightable</h3><ul><li><a href="about.html">About</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="mailto:hello@hightable.site">Get in touch</a></li></ul></div>
-    </div>
-    <div class="footer-bottom"><span>© <span id="year"></span> Hightable. All rights reserved.</span><span>Discover more. Do more. Live more.</span></div>
-  </div>
-</footer>
-
+<section class="section" id="start"><div class="eyebrow">✦ New to creating?</div><h2>Your channel, from zero</h2><p class="muted">A simple path. Finish one step before worrying about the next.</p><div class="steps"><div class="step"><b>01 · Choose your idea</b><p class="muted">Pick a topic you can keep making videos about. Start with one clear audience.</p></div><div class="step"><b>02 · Prepare one video</b><p class="muted">Answer one useful question. Create an outline, record clearly and make an honest thumbnail.</p></div><div class="step"><b>03 · Publish and learn</b><p class="muted">Study how viewers respond. Improve one thing with every upload.</p></div></div></section>
+<section class="section" id="how"><div class="eyebrow">HOW HIGHTABLE WORKS</div><h2>No jargon. Just three steps.</h2><div class="steps"><div class="step"><b>1. Choose a task</b><p class="muted">Pick a tool or ask Creator Brain for help.</p></div><div class="step"><b>2. Add your details</b><p class="muted">Give it the topic, numbers and constraints that matter.</p></div><div class="step"><b>3. Use your result</b><p class="muted">Copy, download, publish or refine your work.</p></div></div></section>
+</main><footer><div class="wrap">© <span id="year"></span> Hightable · Create Better. Grow Smarter. <span style="float:right">LEARN / CREATE / GROW</span></div></footer>
 <script>
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
-
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", function () {
-      const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-      menuToggle.textContent = isOpen ? "×" : "☰";
-    });
-
-    navLinks.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-        menuToggle.textContent = "☰";
-      });
-    });
-  }
-
-  const year = document.getElementById("year");
-  if (year) year.textContent = new Date().getFullYear();
-
-  const searchForm = document.getElementById("experienceSearch");
-  const searchInput = document.getElementById("searchQuery");
-  const searchCategory = document.getElementById("searchCategory");
-
-  if (searchForm) {
-    searchForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-
-      const query = (searchInput.value || "").trim().toLowerCase();
-      const category = searchCategory.value;
-      const cards = document.querySelectorAll(".searchable-card");
-      let firstMatch = null;
-
-      cards.forEach(function (card) {
-        const text = card.textContent.toLowerCase();
-        const cardCategory = card.dataset.category || "";
-        const matchesText = !query || text.includes(query);
-        const matchesCategory = category === "all" || cardCategory === category;
-        const match = matchesText && matchesCategory;
-
-        card.style.display = match ? "" : "none";
-        if (match && !firstMatch) firstMatch = card;
-      });
-
-      if (firstMatch) {
-        firstMatch.scrollIntoView({ behavior: "smooth", block: "center" });
-      } else {
-        alert("No matching experiences found. Try another search or choose Everything.");
-      }
-    });
-  }
-</script>
-</body>
-</html>
+const API_URL="https://hightable-creator-api.rickykats14.workers.dev";
+const $=id=>document.getElementById(id);
+$("year").textContent=new Date().getFullYear();
+function getAnswer(data){const a=data?.answer;if(typeof a==="string")return a;const c=a?.choices?.[0]?.message?.content;if(c)return c;return a?JSON.stringify(a,null,2):"The AI returned an empty response."}
+$("generate").addEventListener("click",async()=>{const prompt=$("prompt").value.trim();if(!prompt){$("status").textContent="Add your topic or request first.";return}const input=[`Audience: ${$("audience").value||"Not specified"}`,`Channel/niche: ${$("niche").value||"Not specified"}`,`Preferred style: ${$("style").value}`,`Request: ${prompt}`,`Additional context: ${$("context").value||"None supplied"}`].join("\n\n");$("generate").disabled=true;$("generate").textContent="Thinking…";$("status").textContent="Hightable is working on your request…";$("result").textContent="Generating. Please wait.";try{const res=await fetch(API_URL+"/api/creator",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tool:$("task").value,input})});let data;try{data=await res.json()}catch{throw new Error("The server returned an unreadable response.")}if(!res.ok)throw new Error(data.error||`Request failed (${res.status})`);const answer=getAnswer(data);$("result").textContent=answer;$("status").textContent="Done. Review the result and refine your request if needed."}catch(e){$("result").textContent="";$("status").textContent="Could not generate: "+e.message+" — Please try again later."}finally{$("generate").disabled=false;$("generate").textContent="Generate inside Hightable ✨"}});
+$("copy").onclick=async()=>{const t=$("result").textContent;if(!t||t==="Your generated work will appear here.")return;try{await navigator.clipboard.writeText(t);$("status").textContent="Result copied."}catch{$("status").textContent="Select and copy the result manually."}};
+$("download").onclick=()=>{const t=$("result").textContent;if(!t)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="hightable-result.txt";a.click();URL.revokeObjectURL(a.href)};
+$("clear").onclick=()=>{$("result").textContent="Your generated work will appear here.";$("status").textContent="Ready for another request."};
+function openTool(name){const title=$("toolTitle"),desc=$("toolDesc"),body=$("toolBody");$("toolbox").scrollIntoView({behavior:"smooth"});const field=(label,id,placeholder="",type="text")=>`<label>${label}<input id="${id}" type="${type}" placeholder="${placeholder}"></label>`;const area=(label,id,placeholder="")=>`<label>${label}<textarea id="${id}" placeholder="${placeholder}"></textarea></label>`;const button=(label,fn)=>`<button class="btn" onclick="${fn}">${label}</button>`;if(name==="thumb"){title.textContent="YouTube thumbnail downloader";desc.textContent="Enter a YouTube video URL or ID.";body.innerHTML=field("YouTube URL or video ID","turl","https://www.youtube.com/watch?v=...")+button("Load thumbnail","loadThumb()")+`<div id="thumbOut" style="margin-top:15px"></div>`}else if(name==="title"){title.textContent="Title character counter";desc.textContent="Check the length and readability of a video title.";body.innerHTML=area("Your title","titleInput","Type your video title…")+`<div class="calc-output" id="titleCount">0 characters</div><div class="muted" id="titleHint"></div>`;$("titleInput").addEventListener("input",()=>{let n=$("titleInput").value.length;$("titleCount").textContent=n+" characters";$("titleHint").textContent=n>70?"Long title — consider tightening it.":n<25?"Short title — make sure the promise is clear.":"Length looks reasonable; clarity matters more than a strict limit."})}else if(name==="hash"){title.textContent="Topic and hashtag helper";desc.textContent="Create clean hashtags from a topic. Check relevance before using.";body.innerHTML=field("Topic or keywords","hashInput","budget smartphone review Uganda")+button("Create hashtags","makeHashes()")+`<div class="result" id="hashOut"></div>`}else if(name==="hours"){title.textContent="Watch-hours calculator";desc.textContent="Estimate views needed using average view duration.";body.innerHTML=field("Target watch hours","goalHours","4000","number")+field("Average view duration (minutes)","avgMinutes","4","number")+button("Calculate","calcHours()")+`<div class="calc-output" id="hoursOut"></div>`}else if(name==="revenue"){title.textContent="YouTube revenue estimator";desc.textContent="An estimate only. Enter your own RPM; actual earnings vary.";body.innerHTML=field("Monthly views","views","100000","number")+field("Estimated RPM (USD)","rpm","1.50","number")+button("Estimate","calcRevenue()")+`<div class="calc-output" id="revenueOut"></div>`}else if(name==="duration"){title.textContent="Duration calculator";desc.textContent="Add segment times in HH:MM:SS or MM:SS format.";body.innerHTML=area("Segment durations (one per line)","durations","00:01:25\n03:42\n00:02:10")+button("Add durations","calcDuration()")+`<div class="calc-output" id="durationOut"></div>`}else if(name==="size"){title.textContent="File size converter";desc.textContent="Convert megabytes and gigabytes.";body.innerHTML=field("Amount","sizeInput","1024","number")+`<select id="sizeMode"><option value="mbgb">MB to GB</option><option value="gbmb">GB to MB</option></select>`+button("Convert","convertSize()")+`<div class="calc-output" id="sizeOut"></div>`}else{title.textContent="Simple upload planner";desc.textContent="A checklist saved locally in this browser.";body.innerHTML=area("Video / task","planInput","e.g. Record and publish a phone review")+button("Add to checklist","addPlan()")+`<ul id="planList"></ul>`;renderPlans()}}
+function loadThumb(){let v=$("turl").value.trim(),id="";try{if(/^[\w-]{11}$/.test(v))id=v;else{let u=new URL(v);id=u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop();if(id==="live"||id==="shorts"||id==="embed")id=u.pathname.split("/").filter(Boolean).pop()}}catch{}if(!/^[\w-]{11}$/.test(id)){$("thumbOut").textContent="Please enter a valid YouTube video URL or 11-character video ID.";return}let src=`https://img.youtube.com/vi/${id}/maxresdefault.jpg`;$("thumbOut").innerHTML=`<img src="${src}" alt="Video thumbnail" style="max-width:100%;border-radius:12px"><p><a class="btn" href="${src}" target="_blank" rel="noopener">Open image</a></p>`}
+function makeHashes(){let words=$("hashInput").value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").match(/[a-z0-9]+/g)||[];let tags=[...new Set(words.filter(w=>w.length>2))].slice(0,12).map(w=>"#"+w);$("hashOut").textContent=tags.join(" ")||"Enter a topic first."}
+function calcHours(){let g=+$("goalHours").value,m=+$("avgMinutes").value;if(g<=0||m<=0){$("hoursOut").textContent="Enter positive numbers.";return}$("hoursOut").textContent=Math.ceil(g*60/m).toLocaleString()+" estimated views"}
+function calcRevenue(){let v=+$("views").value,r=+$("rpm").value;$("revenueOut").textContent="$"+(v/1000*r).toFixed(2)+" estimated revenue"}
+function calcDuration(){let lines=$("durations").value.split(/\n|,/).map(x=>x.trim()).filter(Boolean),total=0;for(let s of lines){let p=s.split(":").map(Number);if(p.some(Number.isNaN)||p.length<2||p.length>3){$("durationOut").textContent="Use MM:SS or HH:MM:SS.";return}total+=p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]}$("durationOut").textContent=`${Math.floor
