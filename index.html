@@ -1,67 +1,741 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d1b">
-<title>Hightable — Create Better. Grow Smarter.</title>
-<meta name="description" content="Practical creator tools and an AI-powered workspace for YouTube and music creators. Plan, create and grow with Hightable.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>Hightable – Create Better. Grow Smarter.</title>
+<meta name="description" content="Hightable helps beginner YouTubers and music creators turn ideas into content with practical AI tools, guides and creative resources.">
+
 <style>
-:root{--bg:#080d1b;--panel:#101a2d;--panel2:#142139;--line:#263650;--text:#f4f7fc;--muted:#aab7ca;--yellow:#ffd447;--red:#ff555d;--blue:#72b7ff;--green:#5cdda7}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 0%,#182746 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,92%);margin:auto}.top{position:sticky;top:0;z-index:20;background:#080d1beF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:23px;font-weight:900;letter-spacing:-1px}.brand b{color:var(--yellow)}.navlinks{display:flex;gap:20px;align-items:center}.navlinks a{color:var(--muted);text-decoration:none}.navlinks a:hover{color:var(--yellow)}.pill{border:1px solid #66551e;color:var(--yellow);padding:8px 13px;border-radius:30px;font-size:13px}.hero{padding:66px 0 38px;display:grid;grid-template-columns:1.3fr .7fr;gap:35px;align-items:center}.eyebrow{color:var(--yellow);font-weight:750;letter-spacing:.12em;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-2.5px;margin:14px 0}.hero h1 span{color:var(--yellow)}.hero p{color:var(--muted);font-size:17px;max-width:650px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;background:var(--yellow);color:#171717}.btn.secondary{background:#1a2941;color:var(--text);border:1px solid var(--line)}.hero-card,.card{background:linear-gradient(145deg,#14223a,#0e1729);border:1px solid var(--line);border-radius:20px;padding:22px}.hero-card strong{font-size:19px}.hero-card li{color:var(--muted);margin:9px 0}.section{padding:38px 0}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:20px}.section h2{font-size:30px;letter-spacing:-.8px;margin:5px 0}.muted{color:var(--muted)}.brain{border:1px solid #65551e;background:linear-gradient(140deg,#18243b,#121a2a 65%,#292313);border-radius:22px;padding:25px}.brain-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-weight:700;font-size:13px;color:#dce5f2}input,textarea,select{width:100%;background:#091323;color:var(--text);border:1px solid #344660;border-radius:10px;padding:12px;outline:none}textarea{min-height:105px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--yellow)}.help{font-size:12px;color:var(--muted)}.result{white-space:pre-wrap;background:#08111f;border:1px solid var(--line);padding:18px;border-radius:13px;min-height:80px;color:#e8eef8;overflow-wrap:anywhere}.status{font-size:13px;color:var(--muted);min-height:22px}.toolgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.toolcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.toolcard .icon{font-size:25px}.toolcard h3{margin:8px 0 3px}.toolcard p{color:var(--muted);font-size:13px;min-height:40px}.toolcard button{background:#1b2a43;border:1px solid #344660;color:var(--text);padding:9px 11px;border-radius:9px;font-weight:700}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.calc-output{font-size:24px;font-weight:850;color:var(--yellow);padding:12px 0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:18px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);margin-top:35px}.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}
-@media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:42px}.brain-grid,.two{grid-template-columns:1fr}.field.full{grid-column:auto}.toolgrid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.section-head{display:block}.hero-card{max-width:none}}
+:root{
+--bg:#101522;
+--panel:#192235;
+--panel2:#202c42;
+--yellow:#ffc928;
+--red:#ff5757;
+--white:#f5f6fa;
+--muted:#aab4c5;
+--line:#303c51;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:var(--bg);
+color:var(--white);
+font-family:Arial,Helvetica,sans-serif;
+line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1100px,92%);margin:auto}
+header{
+position:sticky;top:0;z-index:100;
+background:#101522f2;
+border-bottom:1px solid var(--line);
+backdrop-filter:blur(12px);
+}
+.nav{
+height:68px;display:flex;align-items:center;
+justify-content:space-between;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--yellow)}
+.menu-btn{
+background:var(--panel);border:1px solid var(--line);
+color:white;padding:9px 13px;border-radius:9px;font-size:22px;
+}
+.menu{
+display:none;position:absolute;top:68px;left:0;width:100%;
+background:#151e2e;border-bottom:1px solid var(--line);
+padding:15px 4% 22px;
+}
+.menu.open{display:block}
+.menu a{
+display:block;padding:12px 5px;
+border-bottom:1px solid var(--line);
+color:var(--white);
+}
+.menu a:hover{color:var(--yellow)}
+.hero{padding:75px 0 65px;text-align:center}
+.badge{
+display:inline-block;color:var(--yellow);
+border:1px solid #66551c;padding:6px 13px;
+border-radius:30px;font-size:12px;font-weight:bold;
+}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.08;margin:22px 0}
+h1 span{color:var(--yellow)}
+h2{font-size:30px;line-height:1.2;margin:0 0 12px}
+h3{margin:8px 0;font-size:19px}
+p{color:var(--muted)}
+.hero p{max-width:650px;margin:0 auto 25px;font-size:17px}
+.btn{
+display:inline-block;border:0;border-radius:9px;
+padding:12px 19px;background:var(--yellow);
+color:#171717;font-weight:800;
+}
+.btn.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}
+section{padding:55px 0;scroll-margin-top:75px}
+.section-head{margin-bottom:25px}
+.section-head p{margin-top:5px}
+.grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+}
+.card{
+background:var(--panel);border:1px solid var(--line);
+border-radius:14px;padding:21px;
+}
+.card p{font-size:14px;margin-bottom:15px}
+.icon{font-size:27px}
+.card .btn{font-size:13px;padding:9px 13px}
+.highlight{border-color:#80651a}
+.workspace{
+background:var(--panel);border:1px solid var(--line);
+border-radius:16px;padding:23px;
+}
+label{display:block;font-weight:bold;font-size:13px;margin:15px 0 6px}
+input,textarea,select{
+width:100%;background:#101827;color:white;
+border:1px solid var(--line);border-radius:9px;
+padding:12px;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--yellow)}
+textarea{min-height:125px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result{
+display:none;background:#101827;border:1px solid var(--line);
+padding:18px;border-radius:12px;margin-top:20px;
+white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.result pre{white-space:pre-wrap;font:inherit;margin:0;color:#f5f6fa}
+.result-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.small{font-size:12px;color:var(--muted)}
+.preset{
+background:var(--panel2);border:1px solid var(--line);
+color:white;padding:9px 12px;border-radius:8px;margin:4px;
+}
+.preset:hover,.preset.active{border-color:var(--yellow);color:var(--yellow)}
+.steps{counter-reset:step}
+.step{display:flex;gap:15px;margin:18px 0}
+.number{
+flex-shrink:0;width:34px;height:34px;border-radius:50%;
+background:var(--yellow);color:#111;display:grid;place-items:center;
+font-weight:bold;
+}
+.notice{
+background:#292719;border:1px solid #64521c;
+padding:15px;border-radius:10px;color:#f5df9b;font-size:13px;
+}
+footer{border-top:1px solid var(--line);padding:35px 0;margin-top:35px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{font-size:13px}
+footer a{color:var(--yellow)}
+.loading{color:var(--yellow)}
+@media(max-width:600px){
+.hero{padding:55px 0 45px}
+.form-grid{grid-template-columns:1fr}
+section{padding:42px 0}
+.workspace{padding:16px}
+}
 </style>
 </head>
+
 <body>
-<header class="top"><div class="wrap nav"><a class="brand" href="#" style="color:inherit;text-decoration:none">H<span style="color:var(--yellow)">i</span>ghtable<b>.</b></a><nav class="navlinks"><a href="#brain">Creator AI</a><a href="#tools">Free tools</a><a href="#start">Start here</a><a href="#how">How it works</a></nav><span class="pill">CREATE BETTER · GROW SMARTER</span></div></header>
-<main class="wrap">
-<section class="hero"><div><div class="eyebrow">✦ Made for creators at every level</div><h1>Make better content.<br><span>Grow with purpose.</span></h1><p>One practical workspace for YouTube creators and music makers. Turn rough ideas into useful content, prepare your uploads and understand your growth — without complicated setup.</p><div class="actions"><a class="btn" href="#brain" style="text-decoration:none">Open Creator Brain →</a><a class="btn secondary" href="#tools" style="text-decoration:none">Explore free tools</a></div></div><aside class="hero-card"><strong>Your creator workspace</strong><p class="muted">CREATE · GROW · LEARN</p><ul><li>✦ Think through ideas with AI</li><li>✦ Build titles, scripts and upload packs</li><li>✦ Plan your channel and track watch hours</li><li>✦ Create music concepts and Suno prompts</li></ul></aside></section>
 
-<section class="section" id="brain"><div class="section-head"><div><div class="eyebrow">✦ Your creative partner</div><h2>Hightable Creator Brain</h2><div class="muted">Tell it what you're making. Get a useful first draft, then refine it.</div></div><span class="pill">AI POWERED</span></div>
-<div class="brain"><div class="brain-grid">
-<div class="field"><label for="task">What do you want help with?</label><select id="task"><option value="complete">Build a complete content package</option><option value="ideas">Find strong video ideas</option><option value="script">Write a video script</option><option value="titles">Create and critique titles</option><option value="thumbnail">Develop thumbnail concepts</option><option value="description">Write a YouTube description</option><option value="seo">SEO, keywords and tags</option><option value="outline">Build a video outline</option><option value="chapters">Create video chapters</option><option value="analytics">Analyse channel performance</option><option value="watchhours">Plan watch-hour growth</option><option value="planner">Create a content calendar</option><option value="business">Creator business and monetisation</option><option value="song">Develop a song concept</option><option value="lyrics">Write song lyrics</option><option value="suno">Create a Suno prompt</option><option value="release">Prepare a music release package</option></select></div>
-<div class="field"><label for="audience">Who is this for?</label><input id="audience" placeholder="e.g. African budget-phone buyers"></div>
-<div class="field full"><label for="prompt">Your idea, topic or request</label><textarea id="prompt" placeholder="Be specific. Include what you're trying to achieve, what you already know and any details the AI should respect."></textarea></div>
-<div class="field"><label for="niche">Channel / niche (optional)</label><input id="niche" placeholder="e.g. budget smartphone reviews"></div>
-<div class="field"><label for="style">Preferred style</label><select id="style"><option>Clear, practical and conversational</option><option>Professional and analytical</option><option>Friendly beginner explanation</option><option>Curious and high-retention</option><option>Calm and trustworthy</option></select></div>
-<div class="field full"><label for="context">Facts, specs or extra context (optional)</label><textarea id="context" placeholder="Add verified facts, product specifications, analytics, duration, budget or other constraints."></textarea></div>
-<div class="field full"><button class="btn" id="generate">Generate inside Hightable ✨</button><div class="status" id="status" role="status">AI is connected through Hightable's server. No visitor API key required.</div></div>
-<div class="field full"><label>Hightable's result</label><div class="result" id="result">Your generated work will appear here.</div><div class="actions"><button class="btn secondary" id="copy">Copy result</button><button class="btn secondary" id="download">Download .txt</button><button class="btn secondary" id="clear">Clear</button></div></div>
-</div></div><p class="small">AI availability depends on the server's free usage allowance. Avoid entering passwords, private customer information or other sensitive data.</p></section>
+<header>
+<div class="container nav">
+<a href="#home" class="logo">HIGH<span>TABLE</span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+</div>
+<nav class="menu" id="menu">
+<a href="#home">Home</a>
+<a href="#start">Start Here</a>
+<a href="#creator">Creator AI</a>
+<a href="#youtube">YouTube Studio</a>
+<a href="#music">Music Studio</a>
+<a href="#movies">Movie Creator School</a>
+<a href="#library">Prompt Library</a>
+<a href="#learn">Learn & Articles</a>
+<a href="#about">About Hightable</a>
+</nav>
+</header>
 
-<section class="section" id="tools"><div class="eyebrow">✦ Useful tools</div><h2>Small tools. Real jobs.</h2><p class="muted">Quick browser tools for common creator tasks. These run on your device.</p><div class="toolgrid">
-<article class="toolcard"><div class="icon">🖼️</div><h3>Thumbnail downloader</h3><p>Load a YouTube thumbnail from a video link.</p><button onclick="openTool('thumb')">Open tool →</button></article>
-<article class="toolcard"><div class="icon">🔤</div><h3>Title counter</h3><p>Check title length and keep it readable.</p><button onclick="openTool('title')">Open tool →</button></article>
-<article class="toolcard"><div class="icon">#️⃣</div><h3>Hashtag helper</h3><p>Turn topic words into clean hashtags.</p><button onclick="openTool('hash')">Open tool →</button></article>
-<article class="toolcard"><div class="icon">⌛</div><h3>Watch-hours calculator</h3><p>Estimate views needed for a watch-hour goal.</p><button onclick="openTool('hours')">Open tool →</button></article>
-<article class="toolcard"><div class="icon">💰</div><h3>Revenue estimator</h3><p>Estimate revenue using your own RPM assumption.</p><button onclick="openTool('revenue')">Open tool →</button></article>
-<article class="toolcard"><div class="icon">⏱️</div><h3>Duration calculator</h3><p>Add video segment durations together.</p><button onclick="openTool('duration')">Open tool →</button></article>
-<article class="toolcard"><div class="icon">📦</div><h3>File size converter</h3><p>Convert MB and GB for upload planning.</p><button onclick="openTool('size')">Open tool →</button></article>
-<article class="toolcard"><div class="icon">🗓️</div><h3>Upload planner</h3><p>Save a simple publishing checklist in this browser.</p><button onclick="openTool('plannerLocal')">Open tool →</button></article>
-</div></section>
+<main>
 
-<section class="section" id="toolbox"><div class="card"><div class="section-head"><div><div class="eyebrow">QUICK TOOL</div><h2 id="toolTitle">Choose a tool above</h2><div class="muted" id="toolDesc">Your selected tool will appear here.</div></div></div><div id="toolBody" class="muted">Tap Open tool on any card.</div></div></section>
+<section class="hero" id="home">
+<div class="container">
+<span class="badge">YOUR CREATOR WORKSPACE</span>
+<h1>Turn your ideas into <span>something real.</span></h1>
+<p>
+Whether you're starting a YouTube channel, creating music
+or learning content creation, Hightable gives you practical
+tools and guidance to take your next step.
+</p>
+<a href="#start" class="btn">Start Creating</a>
+<a href="#creator" class="btn secondary">Explore AI Tools</a>
+</div>
+</section>
 
-<section class="section" id="start"><div class="eyebrow">✦ New to creating?</div><h2>Your channel, from zero</h2><p class="muted">A simple path. Finish one step before worrying about the next.</p><div class="steps"><div class="step"><b>01 · Choose your idea</b><p class="muted">Pick a topic you can keep making videos about. Start with one clear audience.</p></div><div class="step"><b>02 · Prepare one video</b><p class="muted">Answer one useful question. Create an outline, record clearly and make an honest thumbnail.</p></div><div class="step"><b>03 · Publish and learn</b><p class="muted">Study how viewers respond. Improve one thing with every upload.</p></div></div></section>
-<section class="section" id="how"><div class="eyebrow">HOW HIGHTABLE WORKS</div><h2>No jargon. Just three steps.</h2><div class="steps"><div class="step"><b>1. Choose a task</b><p class="muted">Pick a tool or ask Creator Brain for help.</p></div><div class="step"><b>2. Add your details</b><p class="muted">Give it the topic, numbers and constraints that matter.</p></div><div class="step"><b>3. Use your result</b><p class="muted">Copy, download, publish or refine your work.</p></div></div></section>
-</main><footer><div class="wrap">© <span id="year"></span> Hightable · Create Better. Grow Smarter. <span style="float:right">LEARN / CREATE / GROW</span></div></footer>
+<section id="start">
+<div class="container">
+<div class="section-head">
+<h2>Where are you starting?</h2>
+<p>Choose your journey. No experience required.</p>
+</div>
+
+<div class="grid">
+<div class="card highlight">
+<div class="icon">🎬</div>
+<h3>I'm new to YouTube</h3>
+<p>Learn how to start a channel, create thumbnails, write titles and publish your first video.</p>
+<a href="#youtube" class="btn">Start YouTube Journey</a>
+</div>
+
+<div class="card">
+<div class="icon">🎵</div>
+<h3>I want to make music</h3>
+<p>Explore genres, develop song ideas, write lyrics and create better Suno prompts.</p>
+<a href="#music" class="btn">Enter Music Studio</a>
+</div>
+
+<div class="card">
+<div class="icon">🎞️</div>
+<h3>I create movie content</h3>
+<p>Understand copyright and learn how to make original movie reviews and commentary.</p>
+<a href="#movies" class="btn">Start Learning</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="creator">
+<div class="container">
+<div class="section-head">
+<h2>Hightable Creator Brain</h2>
+<p>Describe what you want. Let AI help you build it.</p>
+</div>
+
+<div class="workspace">
+<label for="task">What do you want to create?</label>
+<select id="task">
+<option value="complete">Complete content package</option>
+<option value="ideas">Content ideas</option>
+<option value="script">Video script</option>
+<option value="titles">Video titles</option>
+<option value="thumbnail">Thumbnail concept</option>
+<option value="description">Video description</option>
+<option value="seo">SEO and keywords</option>
+<option value="outline">Video outline</option>
+<option value="analytics">Channel analytics help</option>
+<option value="planner">Content planner</option>
+</select>
+
+<label for="idea">Tell us your idea</label>
+<textarea id="idea" placeholder="Example: I want to make a video comparing two budget smartphones. Help me create something interesting."></textarea>
+
+<details>
+<summary style="cursor:pointer;color:var(--yellow);margin-top:15px">More options</summary>
+<div class="form-grid">
+<div>
+<label for="audience">Target audience</label>
+<input id="audience" placeholder="Example: African smartphone buyers">
+</div>
+<div>
+<label for="niche">Your niche</label>
+<input id="niche" placeholder="Example: Technology">
+</div>
+<div>
+<label for="style">Preferred style</label>
+<input id="style" placeholder="Example: Friendly and conversational">
+</div>
+</div>
+</details>
+
+<br>
+<button class="btn" id="generate">Generate with Creator Brain</button>
+<div class="result" id="mainResult">
+<div id="mainOutput"></div>
+<div class="result-actions">
+<button class="btn secondary" onclick="copyResult('mainOutput')">Copy Result</button>
+<button class="btn secondary" onclick="downloadResult('mainOutput','hightable-result.txt')">Download</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="youtube">
+<div class="container">
+<div class="section-head">
+<h2>YouTube Studio</h2>
+<p>Practical tools for your journey from first upload to channel growth.</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="icon">🖼️</div>
+<h3>Thumbnail Coach</h3>
+<p>Describe your video and get a thumbnail concept, visual layout and image-generation prompt.</p>
+<button class="btn" onclick="quickTask('thumbnail','Help me create a compelling YouTube thumbnail. Ask for my video topic if necessary.')">Try Thumbnail Coach</button>
+</div>
+
+<div class="card">
+<div class="icon">✍️</div>
+<h3>Video Scriptwriter</h3>
+<p>Turn a topic into a natural, engaging script for your intended audience.</p>
+<button class="btn" onclick="quickTask('script','Help me write a YouTube video script. First understand my topic and intended viewer.')">Write a Script</button>
+</div>
+
+<div class="card">
+<div class="icon">🔍</div>
+<h3>Title & SEO Assistant</h3>
+<p>Create relevant titles, descriptions and search phrases for your content.</p>
+<button class="btn" onclick="quickTask('seo','Help me develop YouTube titles, descriptions and relevant search keywords for my video.')">Improve SEO</button>
+</div>
+
+<div class="card">
+<div class="icon">⏱️</div>
+<h3>Watch Hours Guide</h3>
+<p>Understand watch hours, average view duration and the numbers behind channel growth.</p>
+<button class="btn" onclick="quickTask('watchhours','Help me calculate and understand my YouTube watch hours. Explain what information you need.')">Calculate Watch Hours</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="music">
+<div class="container">
+<div class="section-head">
+<h2>Music Creator Studio</h2>
+<p>Your music idea is enough to get started. No music production experience required.</p>
+</div>
+
+<div class="workspace">
+<h3>1. Choose your musical direction</h3>
+<p class="small">Select a starting style. You can customise everything afterwards.</p>
+
+<div id="genrePresets">
+<button class="preset" data-genre="Jamaican Lovers Rock">Lovers Rock</button>
+<button class="preset" data-genre="Modern Jamaican Dancehall">Dancehall</button>
+<button class="preset" data-genre="Conscious Roots Reggae">Roots Reggae</button>
+<button class="preset" data-genre="Chill Amapiano">Amapiano</button>
+<button class="preset" data-genre="2000s inspired contemporary R&B">R&B</button>
+<button class="preset" data-genre="Gospel Soul">Gospel</button>
+<button class="preset" data-genre="Afrobeats">Afrobeats</button>
+<button class="preset" data-genre="Hip-hop">Hip-hop</button>
+<button class="preset" data-genre="Acoustic Soul">Acoustic Soul</button>
+<button class="preset" data-genre="Instrumental music">Instrumental</button>
+</div>
+
+<label for="mood">2. What feeling should the music create?</label>
+<select id="mood">
+<option>Uplifting and positive</option>
+<option>Romantic and warm</option>
+<option>Relaxing and peaceful</option>
+<option>Energetic and exciting</option>
+<option>Emotional and reflective</option>
+<option>Spiritual and inspiring</option>
+<option>Confident and motivational</option>
+<option>Party atmosphere</option>
+<option>Nostalgic</option>
+</select>
+
+<label for="vocals">3. Choose the vocals</label>
+<select id="vocals">
+<option>Male vocals</option>
+<option>Female vocals</option>
+<option>Male and female duet</option>
+<option>Soft conversational vocals</option>
+<option>Powerful vocals</option>
+<option>Rap vocals</option>
+<option>Choir</option>
+<option>Instrumental only</option>
+</select>
+
+<label for="language">4. Language or vocal style</label>
+<input id="language" placeholder="Example: English, Jamaican Patois, Luganda">
+
+<label for="musicIdea">5. Describe your song idea</label>
+<textarea id="musicIdea" placeholder="Example: A positive reggae song encouraging people who are struggling in life not to give up."></textarea>
+
+<label for="musicExtra">Additional preferences (optional)</label>
+<textarea id="musicExtra" style="min-height:75px" placeholder="Instruments, tempo, reference era, things to avoid..."></textarea>
+
+<br>
+<button class="btn" id="musicGenerate">Build My Song & Suno Instructions</button>
+
+<div class="result" id="musicResult">
+<div id="musicOutput"></div>
+<div class="result-actions">
+<button class="btn secondary" onclick="copyResult('musicOutput')">Copy Everything</button>
+<button class="btn secondary" onclick="downloadResult('musicOutput','my-suno-project.txt')">Download</button>
+</div>
+</div>
+</div>
+
+<div class="notice" style="margin-top:18px">
+Hightable creates songwriting ideas, lyrics and Suno instructions. You will use the generated instructions inside Suno to generate your music.
+</div>
+</div>
+</section>
+
+<section id="movies">
+<div class="container">
+<div class="section-head">
+<h2>Movie Creator School</h2>
+<p>Learn how to create movie-related content without simply reposting copyrighted scenes.</p>
+</div>
+
+<div class="notice">
+Important: Downloading a movie does not give you permission to publish its scenes. Movie footage and soundtracks may be protected by copyright. Editing, cropping or mirroring footage does not automatically make its use lawful.
+</div>
+
+<div class="grid" style="margin-top:18px">
+<div class="card">
+<div class="icon">⚖️</div>
+<h3>Understand Copyright</h3>
+<p>Learn about Content ID claims, copyright strikes, permissions and copyright exceptions.</p>
+<button class="btn secondary" onclick="quickTask('complete','Teach a complete beginner the difference between YouTube Content ID claims and copyright strikes. Explain what happens when raw movie scenes are uploaded and how to avoid infringing copyright.')">Learn Copyright</button>
+</div>
+
+<div class="card">
+<div class="icon">🎙️</div>
+<h3>Movie Review Assistant</h3>
+<p>Turn your opinion about a film into an original review with your own narration and analysis.</p>
+<button class="btn" onclick="quickTask('script','Help me create an original movie review. Ask for the movie title, my opinion and the points I want to discuss.')">Create a Review</button>
+</div>
+
+<div class="card">
+<div class="icon">📖</div>
+<h3>Movie Explanation</h3>
+<p>Develop original movie explanations, character analysis and story discussions.</p>
+<button class="btn" onclick="quickTask('script','Help me develop an original movie explanation or character analysis. Ask for the movie title and my intended angle.')">Explain a Movie</button>
+</div>
+
+<div class="card">
+<div class="icon">🎨</div>
+<h3>Movie Thumbnail Coach</h3>
+<p>Learn how to create an attractive thumbnail for movie reviews and commentary.</p>
+<button class="btn" onclick="quickTask('thumbnail','Help me design a thumbnail for an original movie review or commentary video.')">Create Thumbnail Idea</button>
+</div>
+</div>
+
+<p class="small">Commentary, criticism and reviews can sometimes qualify for copyright exceptions, depending on the circumstances and applicable law. There is no guaranteed safe number of seconds of copyrighted footage.</p>
+</div>
+</section>
+
+<section id="library">
+<div class="container">
+<div class="section-head">
+<h2>Creator Prompt Library</h2>
+<p>Useful starting instructions developed from real creator workflows.</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Phone Review Formula</h3>
+<p>Build a practical smartphone review that helps buyers make a decision.</p>
+<button class="btn secondary" onclick="usePreset('Help me create a practical smartphone review. Cover design, display, performance, camera, battery, limitations and who should buy it. Address one potential buyer directly.')">Use Preset</button>
+</div>
+
+<div class="card">
+<h3>Lovers Rock Song Formula</h3>
+<p>Create a warm, memorable romantic reggae song with a natural vocal delivery.</p>
+<button class="btn secondary" onclick="useMusicPreset('Jamaican Lovers Rock','Romantic and warm','Soft conversational vocals','Write a meaningful romantic song with a memorable chorus, natural Jamaican Patois and warm guitar-led Lovers Rock production. Avoid clichés and forced rhymes.')">Use Preset</button>
+</div>
+
+<div class="card">
+<h3>Dancehall Song Formula</h3>
+<p>Develop a distinctive Dancehall song with a memorable hook and clear identity.</p>
+<button class="btn secondary" onclick="useMusicPreset('Modern Jamaican Dancehall','Energetic and exciting','Male vocals','Create an original Dancehall song with a catchy conversational hook, natural Jamaican Patois and a strong rhythmic identity. Avoid repetitive filler.')">Use Preset</button>
+</div>
+
+<div class="card">
+<h3>Beginner YouTube Formula</h3>
+<p>Plan your first video and understand each step before publishing.</p>
+<button class="btn secondary" onclick="usePreset('I am a complete beginner on YouTube. Guide me through choosing a video idea, planning it, creating a thumbnail, writing a title and description, and publishing it.')">Use Preset</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="learn">
+<div class="container">
+<div class="section-head">
+<h2>Learn & Grow</h2>
+<p>Practical lessons from real creator experiences.</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Why Movie Clips Get Blocked</h3>
+<p>Understand copyright, Content ID and alternatives to raw movie uploads.</p>
+<a href="#movies" class="btn secondary">Read Guide</a>
+</div>
+
+<div class="card">
+<h3>How to Make Your First Thumbnail</h3>
+<p>Learn the basic design decisions that make a thumbnail clear and attractive.</p>
+<a href="#youtube" class="btn secondary">Start Learning</a>
+</div>
+
+<div class="card">
+<h3>How to Create Music with Suno</h3>
+<p>Understand the difference between lyrics instructions and musical style prompts.</p>
+<a href="#music" class="btn secondary">Enter Music Studio</a>
+</div>
+
+<div class="card">
+<h3>Building a YouTube Channel</h3>
+<p>Explore practical ways to plan videos and understand channel performance.</p>
+<a href="#creator" class="btn secondary">Explore Tools</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<div class="section-head">
+<h2>About Hightable</h2>
+</div>
+<div class="workspace">
+<h3>Created by Kayizzi Richard</h3>
+<p>
+Hightable is an independent creator platform founded by Kayizzi Richard,
+creator of Kayizzi On Tech.
+</p>
+<p>
+Built from real-world experiences in technology content creation,
+music production and digital creativity, Hightable aims to make
+content creation easier to understand and more accessible.
+</p>
+<p>
+Our mission is simple: help creators turn ideas into meaningful work,
+develop practical skills and grow with confidence.
+</p>
+<p>Our motto: Create Better. Grow Smarter.</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container footer-inner">
+<div>
+<div class="logo">HIGH<span>TABLE</span></div>
+<p>Create Better. Grow Smarter.</p>
+<p>Founded by Kayizzi Richard<br>Creator of Kayizzi On Tech.</p>
+</div>
+<div>
+<p><a href="#about">About</a></p>
+<p><a href="#start">Start Here</a></p>
+<p><a href="#library">Prompt Library</a></p>
+<p><a href="#movies">Copyright Education</a></p>
+</div>
+<div>
+<p>Contact and legal information will be added before public launch.</p>
+<p>© 2026 Hightable. All rights reserved.</p>
+</div>
+</div>
+</footer>
+
 <script>
-const API_URL="https://hightable-creator-api.rickykats14.workers.dev";
-const $=id=>document.getElementById(id);
-$("year").textContent=new Date().getFullYear();
-function getAnswer(data){const a=data?.answer;if(typeof a==="string")return a;const c=a?.choices?.[0]?.message?.content;if(c)return c;return a?JSON.stringify(a,null,2):"The AI returned an empty response."}
-$("generate").addEventListener("click",async()=>{const prompt=$("prompt").value.trim();if(!prompt){$("status").textContent="Add your topic or request first.";return}const input=[`Audience: ${$("audience").value||"Not specified"}`,`Channel/niche: ${$("niche").value||"Not specified"}`,`Preferred style: ${$("style").value}`,`Request: ${prompt}`,`Additional context: ${$("context").value||"None supplied"}`].join("\n\n");$("generate").disabled=true;$("generate").textContent="Thinking…";$("status").textContent="Hightable is working on your request…";$("result").textContent="Generating. Please wait.";try{const res=await fetch(API_URL+"/api/creator",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tool:$("task").value,input})});let data;try{data=await res.json()}catch{throw new Error("The server returned an unreadable response.")}if(!res.ok)throw new Error(data.error||`Request failed (${res.status})`);const answer=getAnswer(data);$("result").textContent=answer;$("status").textContent="Done. Review the result and refine your request if needed."}catch(e){$("result").textContent="";$("status").textContent="Could not generate: "+e.message+" — Please try again later."}finally{$("generate").disabled=false;$("generate").textContent="Generate inside Hightable ✨"}});
-$("copy").onclick=async()=>{const t=$("result").textContent;if(!t||t==="Your generated work will appear here.")return;try{await navigator.clipboard.writeText(t);$("status").textContent="Result copied."}catch{$("status").textContent="Select and copy the result manually."}};
-$("download").onclick=()=>{const t=$("result").textContent;if(!t)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="hightable-result.txt";a.click();URL.revokeObjectURL(a.href)};
-$("clear").onclick=()=>{$("result").textContent="Your generated work will appear here.";$("status").textContent="Ready for another request."};
-function openTool(name){const title=$("toolTitle"),desc=$("toolDesc"),body=$("toolBody");$("toolbox").scrollIntoView({behavior:"smooth"});const field=(label,id,placeholder="",type="text")=>`<label>${label}<input id="${id}" type="${type}" placeholder="${placeholder}"></label>`;const area=(label,id,placeholder="")=>`<label>${label}<textarea id="${id}" placeholder="${placeholder}"></textarea></label>`;const button=(label,fn)=>`<button class="btn" onclick="${fn}">${label}</button>`;if(name==="thumb"){title.textContent="YouTube thumbnail downloader";desc.textContent="Enter a YouTube video URL or ID.";body.innerHTML=field("YouTube URL or video ID","turl","https://www.youtube.com/watch?v=...")+button("Load thumbnail","loadThumb()")+`<div id="thumbOut" style="margin-top:15px"></div>`}else if(name==="title"){title.textContent="Title character counter";desc.textContent="Check the length and readability of a video title.";body.innerHTML=area("Your title","titleInput","Type your video title…")+`<div class="calc-output" id="titleCount">0 characters</div><div class="muted" id="titleHint"></div>`;$("titleInput").addEventListener("input",()=>{let n=$("titleInput").value.length;$("titleCount").textContent=n+" characters";$("titleHint").textContent=n>70?"Long title — consider tightening it.":n<25?"Short title — make sure the promise is clear.":"Length looks reasonable; clarity matters more than a strict limit."})}else if(name==="hash"){title.textContent="Topic and hashtag helper";desc.textContent="Create clean hashtags from a topic. Check relevance before using.";body.innerHTML=field("Topic or keywords","hashInput","budget smartphone review Uganda")+button("Create hashtags","makeHashes()")+`<div class="result" id="hashOut"></div>`}else if(name==="hours"){title.textContent="Watch-hours calculator";desc.textContent="Estimate views needed using average view duration.";body.innerHTML=field("Target watch hours","goalHours","4000","number")+field("Average view duration (minutes)","avgMinutes","4","number")+button("Calculate","calcHours()")+`<div class="calc-output" id="hoursOut"></div>`}else if(name==="revenue"){title.textContent="YouTube revenue estimator";desc.textContent="An estimate only. Enter your own RPM; actual earnings vary.";body.innerHTML=field("Monthly views","views","100000","number")+field("Estimated RPM (USD)","rpm","1.50","number")+button("Estimate","calcRevenue()")+`<div class="calc-output" id="revenueOut"></div>`}else if(name==="duration"){title.textContent="Duration calculator";desc.textContent="Add segment times in HH:MM:SS or MM:SS format.";body.innerHTML=area("Segment durations (one per line)","durations","00:01:25\n03:42\n00:02:10")+button("Add durations","calcDuration()")+`<div class="calc-output" id="durationOut"></div>`}else if(name==="size"){title.textContent="File size converter";desc.textContent="Convert megabytes and gigabytes.";body.innerHTML=field("Amount","sizeInput","1024","number")+`<select id="sizeMode"><option value="mbgb">MB to GB</option><option value="gbmb">GB to MB</option></select>`+button("Convert","convertSize()")+`<div class="calc-output" id="sizeOut"></div>`}else{title.textContent="Simple upload planner";desc.textContent="A checklist saved locally in this browser.";body.innerHTML=area("Video / task","planInput","e.g. Record and publish a phone review")+button("Add to checklist","addPlan()")+`<ul id="planList"></ul>`;renderPlans()}}
-function loadThumb(){let v=$("turl").value.trim(),id="";try{if(/^[\w-]{11}$/.test(v))id=v;else{let u=new URL(v);id=u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop();if(id==="live"||id==="shorts"||id==="embed")id=u.pathname.split("/").filter(Boolean).pop()}}catch{}if(!/^[\w-]{11}$/.test(id)){$("thumbOut").textContent="Please enter a valid YouTube video URL or 11-character video ID.";return}let src=`https://img.youtube.com/vi/${id}/maxresdefault.jpg`;$("thumbOut").innerHTML=`<img src="${src}" alt="Video thumbnail" style="max-width:100%;border-radius:12px"><p><a class="btn" href="${src}" target="_blank" rel="noopener">Open image</a></p>`}
-function makeHashes(){let words=$("hashInput").value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").match(/[a-z0-9]+/g)||[];let tags=[...new Set(words.filter(w=>w.length>2))].slice(0,12).map(w=>"#"+w);$("hashOut").textContent=tags.join(" ")||"Enter a topic first."}
-function calcHours(){let g=+$("goalHours").value,m=+$("avgMinutes").value;if(g<=0||m<=0){$("hoursOut").textContent="Enter positive numbers.";return}$("hoursOut").textContent=Math.ceil(g*60/m).toLocaleString()+" estimated views"}
-function calcRevenue(){let v=+$("views").value,r=+$("rpm").value;$("revenueOut").textContent="$"+(v/1000*r).toFixed(2)+" estimated revenue"}
-function calcDuration(){let lines=$("durations").value.split(/\n|,/).map(x=>x.trim()).filter(Boolean),total=0;for(let s of lines){let p=s.split(":").map(Number);if(p.some(Number.isNaN)||p.length<2||p.length>3){$("durationOut").textContent="Use MM:SS or HH:MM:SS.";return}total+=p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]}$("durationOut").textContent=`${Math.floor(total/3600)}h ${Math.floor(total%3600/60)}m ${total%60}s`}
-function convertSize(){let n=+$("sizeInput").value;$("sizeOut").textContent=$("sizeMode").value==="mbgb"?(n/1024).toFixed(3)+" GB":(n*1024).toLocaleString()+" MB"}
-function renderPlans(){let a=JSON.parse(localStorage.getItem("htplans")||"[]");$("planList").innerHTML=a.map((x,i)=>`<li>${x.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))} <button onclick="removePlan(${i})">Done / remove</button></li>`).join("")||"<li>No tasks yet.</li>"}
-function addPlan(){let v=$("planInput").value.trim();if(!v)return;let a=JSON.parse(localStorage.getItem("htplans")||"[]");a.push(v);localStorage.setItem("htplans",JSON.stringify(a));$("planInput").value="";renderPlans()}
-function removePlan(i){let a=JSON.parse(localStorage.getItem("htplans")||"[]");a.splice(i,1);localStorage.setItem("htplans",JSON.stringify(a));renderPlans()}
-</script></body></html>
+const API = "https://hightable-creator-api.rickykats14.workers.dev/api/creator";
+
+const menuBtn = document.getElementById("menuBtn");
+const menu = document.getElementById("menu");
+
+menuBtn.addEventListener("click",()=>{
+menu.classList.toggle("open");
+});
+
+menu.querySelectorAll("a").forEach(link=>{
+link.addEventListener("click",()=>menu.classList.remove("open"));
+});
+
+async function askAI(tool,input,box,output,button){
+box.style.display="block";
+output.textContent="Hightable is working on your request...";
+output.className="loading";
+button.disabled=true;
+button.textContent="Working...";
+
+try{
+const response=await fetch(API,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({tool,input})
+});
+
+const data=await response.json();
+
+if(!response.ok){
+throw new Error(data.error || "Something went wrong.");
+}
+
+const answer=typeof data.answer==="string"
+? data.answer
+: JSON.stringify(data.answer,null,2);
+
+output.textContent=answer;
+output.className="";
+}catch(error){
+output.textContent="Unable to generate your result: "+error.message;
+output.className="";
+}finally{
+button.disabled=false;
+button.textContent=button.dataset.original || "Generate";
+}
+}
+
+const generate=document.getElementById("generate");
+generate.dataset.original=generate.textContent;
+
+generate.addEventListener("click",()=>{
+const idea=document.getElementById("idea").value.trim();
+
+if(!idea){
+alert("Please describe your idea first.");
+return;
+}
+
+const input=`
+Creator idea: ${idea}
+Audience: ${document.getElementById("audience").value}
+Niche: ${document.getElementById("niche").value}
+Preferred style: ${document.getElementById("style").value}
+
+Give me a useful, specific result. Keep the formatting clean and make finished content easy to copy.
+`;
+
+askAI(
+document.getElementById("task").value,
+input,
+document.getElementById("mainResult"),
+document.getElementById("mainOutput"),
+generate
+);
+});
+
+let selectedGenre="Jamaican Lovers Rock";
+
+document.querySelectorAll("[data-genre]").forEach(btn=>{
+btn.addEventListener("click",()=>{
+document.querySelectorAll("[data-genre]").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+selectedGenre=btn.dataset.genre;
+});
+});
+
+const musicButton=document.getElementById("musicGenerate");
+musicButton.dataset.original=musicButton.textContent;
+
+musicButton.addEventListener("click",()=>{
+const idea=document.getElementById("musicIdea").value.trim();
+
+if(!idea){
+alert("Tell us what kind of song you want to create first.");
+return;
+}
+
+const input=`
+I am a beginner music creator using Suno.
+
+MUSIC GENRE: ${selectedGenre}
+MOOD: ${document.getElementById("mood").value}
+VOCAL STYLE: ${document.getElementById("vocals").value}
+LANGUAGE: ${document.getElementById("language").value || "Choose what best fits the song"}
+SONG IDEA: ${idea}
+ADDITIONAL PREFERENCES: ${document.getElementById("musicExtra").value}
+
+Create a useful music-generation package.
+
+Return these clearly separated sections:
+
+1. SONG CONCEPT
+Explain the central emotion and direction briefly.
+
+2. SONG STRUCTURE
+Suggest an appropriate arrangement.
+
+3. LYRICS
+Write original lyrics if vocals are requested. If instrumental is selected, explain that lyrics are not needed.
+
+4. SUNO STYLE OF MUSIC
+Give me a separate, ready-to-paste Suno Style of Music prompt. Include genre, rhythm, instrumentation, vocal character, production and arrangement where relevant.
+
+5. EXCLUDE
+List sounds or styles to avoid when relevant.
+
+6. BEGINNER INSTRUCTIONS
+Explain exactly which text goes into Suno's Lyrics box and which goes into its Style of Music box.
+
+Do not mix the lyrics and Style of Music prompt. Make both easy to copy.
+Avoid generic lyrics, forced rhymes and contradictory musical instructions.
+`;
+
+askAI(
+"suno",
+input,
+document.getElementById("musicResult"),
+document.getElementById("musicOutput"),
+musicButton
+);
+});
+
+function quickTask(task,prompt){
+document.getElementById("task").value=task;
+document.getElementById("idea").value=prompt;
+document.getElementById("creator").scrollIntoView({behavior:"smooth"});
+}
+
+function usePreset(prompt){
+document.getElementById("idea").value=prompt;
+document.getElementById("creator").scrollIntoView({behavior:"smooth"});
+}
+
+function useMusicPreset(genre,mood,vocals,idea){
+selectedGenre=genre;
+document.getElementById("mood").value=mood;
+document.getElementById("vocals").value=vocals;
+document.getElementById("musicIdea").value=idea;
+
+document.getElementById("music").scrollIntoView({behavior:"smooth"});
+
+document.querySelectorAll("[data-genre]").forEach(b=>{
+b.classList.toggle("active",b.dataset.genre===genre);
+});
+}
+
+async function copyResult(id){
+const text=document.getElementById(id).textContent;
+
+try{
+await navigator.clipboard.writeText(text);
+alert("Copied successfully!");
+}catch{
+alert("Please select and copy the text manually.");
+}
+}
+
+function downloadResult(id,filename){
+const text=document.getElementById(id).textContent;
+const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+
+a.href=url;
+a.download=filename;
+a.click();
+
+URL.revokeObjectURL(url);
+}
+
+</script>
+</body>
+</html>
