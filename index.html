@@ -59,7 +59,36 @@ border-bottom:1px solid var(--line);
 color:var(--white);
 }
 .menu a:hover{color:var(--yellow)}
-.hero{padding:75px 0 65px;text-align:center}
+.hero{
+position:relative;
+isolation:isolate;
+overflow:hidden;
+padding:90px 0 85px;
+text-align:left;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+z-index:-1;
+top:0;
+right:0;
+width:60%;
+height:100%;
+background-image:url("./IMG-20260126-WA0101~2.jpg");
+background-size:cover;
+background-position:center 25%;
+opacity:.55;
+mask-image:linear-gradient(to right,transparent,black 35%);
+}
+
+.hero .container{
+position:relative;
+}
+
+.hero p{
+margin:0 0 25px;
+}
 .badge{
 display:inline-block;color:var(--yellow);
 border:1px solid #66551c;padding:6px 13px;
