@@ -81,4 +81,232 @@ footer{border-top:1px solid var(--line);padding:32px 0;margin-top:30px}.footer-i
 <div class="notice">Important: Downloading a movie does not give you permission to publish it. Cropping, mirroring, speeding up footage or adding a short voice-over does not automatically make copyrighted material lawful to use. Commentary and criticism may qualify for legal exceptions in some circumstances, but it is not automatic.</div>
 <div class="grid" style="margin-top:16px">
 <div class="card"><h3>Copyright basics</h3><p>Understand claims, strikes, permission and copyright exceptions.</p><button class="btn" onclick="showGuide('copyright')">Open lesson</button></div>
-<div class="card"><h3>Create an original movie review</h3><p>Build a review around your own opinion and analysis.</p><button class="btn" onclick="fillCreator('script','Help me write an original movie rev
+
+<div class="card"><h3>Create an original movie review</h3><p>Build a review around your own opinion and analysis.</p><button class="btn" onclick="fillCreator('script','Help me write an original movie review using my own opinions and analysis. Ask me for the movie title, genre, story summary, acting, direction and personal rating.')">Create review</button></div>
+<div class="card"><h3>Movie explanation builder</h3><p>Turn your understanding of a movie into an engaging explanation.</p><button class="btn" onclick="fillCreator('script','Help me create an original movie explanation script. Ask me for the movie title, the main storyline, important characters and the points I want to explain.')">Build explanation</button></div>
+<div class="card"><h3>Choosing visuals</h3><p>Learn how to use original graphics, licensed images and other safer visuals.</p><button class="btn" onclick="showGuide('visuals')">Open lesson</button></div>
+</div></div></section>
+
+<section id="library"><div class="container"><div class="section-head"><h2>Creator Prompt Library</h2><p>Ready-made starting points. Select one and customise it.</p></div><div class="grid">
+<div class="card"><h3>📱 Phone Review Formula</h3><p>Create practical smartphone reviews for everyday buyers.</p><button class="btn" onclick="fillCreator('script','Write a practical smartphone review for [PHONE MODEL]. Cover design, display, performance, cameras, battery, software, strengths, weaknesses and who should buy it. Speak directly to one potential buyer. Avoid exaggerated claims.')">Use Prompt</button></div>
+<div class="card"><h3>❤️ Lovers Rock Song</h3><p>Build a warm, memorable romantic reggae song.</p><button class="btn" onclick="loadMusic('Jamaican Lovers Rock','Romantic and warm','Soft conversational vocals','English and Jamaican Patois','A sincere lovers rock song about appreciating someone who brings peace into your life.','Warm piano, gentle guitar, smooth bass, soulful harmonies and a memorable chorus. No shouting or unnecessary vocal runs.')">Use Prompt</button></div>
+<div class="card"><h3>🔥 Dancehall Song</h3><p>Create an energetic dancehall concept with a catchy hook.</p><button class="btn" onclick="loadMusic('Modern Jamaican Dancehall','Energetic and exciting','Male vocals','Jamaican Patois','A confident dancehall song about enjoying life, staying positive and ignoring negativity.','Catchy rhythmic chorus, modern Jamaican dancehall production, confident natural delivery. Avoid repetitive filler.')">Use Prompt</button></div>
+<div class="card"><h3>📅 Beginner Channel Plan</h3><p>Get a practical starting plan for a new YouTube channel.</p><button class="btn" onclick="fillCreator('planner','Create a realistic 30-day YouTube channel launch plan for a beginner creating [CONTENT TYPE] for [TARGET AUDIENCE]. Include content pillars, video ideas, a manageable upload schedule, production workflow and ways to measure progress.')">Use Prompt</button></div>
+</div></div></section>
+
+<section id="learn"><div class="container"><div class="section-head"><h2>Learn & Guides</h2><p>Practical lessons to help you understand the process.</p></div>
+<div class="guide-nav">
+<button class="active" onclick="showGuide('firstvideo',this)">First Video</button><button onclick="showGuide('thumbnail',this)">Thumbnails</button><button onclick="showGuide('copyright',this)">Copyright</button><button onclick="showGuide('visuals',this)">Visuals</button><button onclick="showGuide('suno',this)">Suno Basics</button>
+</div>
+<div class="workspace">
+<div class="guide active" id="guide-firstvideo"><h2>Your first YouTube video</h2><p>You don't need expensive equipment to begin. You need a useful idea and a clear process.</p>
+<div class="steps">
+<div class="step"><div class="number">1</div><div><h3>Choose one topic</h3><p>Pick something you understand or can research properly. Make sure it answers a real question.</p></div></div>
+<div class="step"><div class="number">2</div><div><h3>Identify your viewer</h3><p>Think about one person who would benefit from watching your video.</p></div></div>
+<div class="step"><div class="number">3</div><div><h3>Prepare your script</h3><p>Start with the viewer's problem, explain the useful information and finish with a clear conclusion.</p></div></div>
+<div class="step"><div class="number">4</div><div><h3>Record and edit</h3><p>Use clear audio, remove unnecessary pauses and add visuals that support what you are saying.</p></div></div>
+<div class="step"><div class="number">5</div><div><h3>Publish and learn</h3><p>Use an accurate title, a clear thumbnail and review your audience retention after publishing.</p></div></div>
+</div>
+<button class="btn" onclick="fillCreator('planner','Build a beginner-friendly YouTube production checklist for my first video. Include research, scripting, recording, editing, thumbnail, title, description and publishing.')">Create My Checklist</button>
+</div>
+<div class="guide" id="guide-thumbnail"><h2>Understanding YouTube thumbnails</h2><p>Your thumbnail should help a potential viewer understand why the video is worth watching.</p><h3>Keep it simple</h3><ul><li>Use one main subject.</li><li>Make the subject easy to recognise on a small phone screen.</li><li>Use strong contrast between the subject and background.</li><li>Avoid filling the image with unnecessary objects.</li><li>Make sure the thumbnail honestly represents the video.</li></ul><h3>Think about the viewer</h3><p>Ask yourself: would someone understand the subject of this video within two seconds of seeing the thumbnail?</p><button class="btn" onclick="fillCreator('thumbnail','Teach me how to create an effective YouTube thumbnail for [VIDEO TOPIC]. Give me three distinct concepts, explaining the subject, composition, background, lighting and visual hierarchy.')">Get Thumbnail Ideas</button></div>
+<div class="guide" id="guide-copyright"><h2>Movie copyright basics</h2><p>Movies, television programmes and other creative works are protected by copyright. Uploading scenes you did not create can lead to copyright claims, blocks or strikes.</p><h3>Important things to understand</h3><ul><li>Downloading a movie does not give you publishing rights.</li><li>Cropping, mirroring or speeding up footage does not automatically make it lawful.</li><li>Adding music or a short voice-over does not automatically make a video transformative.</li><li>Commentary, criticism and review may qualify for legal exceptions in some circumstances.</li><li>Copyright exceptions depend on the law and the circumstances of each use.</li></ul><h3>A better creative approach</h3><p>Build your own opinions, explanations and analysis. Use original narration, graphics and properly licensed visuals where possible.</p><p>When in doubt, seek permission or qualified legal advice.</p></div>
+<div class="guide" id="guide-visuals"><h2>Choosing visuals for your content</h2><p>Visuals should help viewers understand your message. They should not simply fill empty space.</p><h3>Visual sources to consider</h3><ul><li>Your own photographs and recordings.</li><li>Original graphics and animations.</li><li>Licensed stock footage and photographs.</li><li>Public-domain materials after checking their status.</li><li>Images and footage used with permission.</li></ul><h3>Before using an asset</h3><p>Check its licence, attribution requirements, commercial-use restrictions and whether additional permissions are needed.</p><button class="btn" onclick="fillCreator('ideas','Suggest original visual ideas for a video about [TOPIC]. Include simple graphics, animations, demonstrations and licensed visual resources that could support the narration.')">Generate Visual Ideas</button></div>
+<div class="guide" id="guide-suno"><h2>Understanding Suno</h2><p>Suno can help turn a musical idea into a generated song. Understanding its main fields makes the process easier.</p><h3>Lyrics</h3><p>This is where you put the words you want the song to sing. Include verses, chorus and any other song sections.</p><h3>Style of Music</h3><p>This describes the sound you want. Include the genre, mood, instruments, tempo, vocal character and production direction.</p><h3>Simple example</h3><div class="notice">Lyrics: A song about appreciating the small things in life.<br><br>Style: Relaxed Jamaican lovers rock, warm male vocals, gentle piano, clean guitar, smooth bass and soft backing harmonies.</div><p>Keep the instructions clear. Too many conflicting directions can make the result less consistent.</p><button class="btn" onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">Open Music Studio</button></div>
+</div></div></section>
+
+<section id="about"><div class="container"><div class="workspace"><span class="badge">ABOUT HIGHTABLE</span><h2>Helping creators turn ideas into real work.</h2><h3>Create Better. Grow Smarter.</h3><p>Hightable is a practical creator workspace built to make digital creativity easier to understand and easier to start.</p><p>Whether you're building a YouTube channel, experimenting with music or learning how to create original content, the goal is simple: give you useful tools, clear guidance and a better starting point.</p><p>Start small. Learn as you go. Keep creating.</p></div></div></section>
+</main>
+
+<footer><div class="container footer-inner"><div><div class="logo">HIGH<span>TABLE</span></div><p>Create Better. Grow Smarter.</p></div><div><p><a href="#home">Home</a> · <a href="#creator">Creator AI</a> · <a href="#music">Music Studio</a> · <a href="#learn">Guides</a></p><p>© <span id="year"></span> Hightable. All rights reserved.</p></div></div></footer>
+
+<script>
+const API_URL = "https://hightable-creator-api.rickykats14.workers.dev/api/creator";
+const $ = id => document.getElementById(id);
+$("year").textContent = new Date().getFullYear();
+
+/* MENU */
+$("menuBtn").addEventListener("click", () => {
+ const menu = $("menu");
+ const opened = menu.classList.toggle("open");
+ $("menuBtn").setAttribute("aria-expanded", opened);
+ $("menuBtn").textContent = opened ? "✕" : "☰";
+});
+document.querySelectorAll("#menu a").forEach(link => link.addEventListener("click", () => {
+ $("menu").classList.remove("open"); $("menuBtn").textContent = "☰"; $("menuBtn").setAttribute("aria-expanded","false");
+}));
+
+/* CREATOR BRAIN */
+$("idea").addEventListener("input", () => $("ideaCount").textContent = $("idea").value.length);
+function fillCreator(task,prompt) {
+ $("task").value = task; $("idea").value = prompt; $("ideaCount").textContent = prompt.length;
+ $("creator").scrollIntoView({behavior:"smooth"}); $("idea").focus();
+}
+async function callAI(tool,input,outputId,resultId,button) {
+ if (!input.trim()) { alert("Please enter your idea or brief first."); return; }
+ const originalText = button.textContent; button.disabled = true; button.textContent = "Working...";
+ $(resultId).style.display = "block"; $(outputId).textContent = "Hightable is preparing your result. Please wait...";
+ try {
+  const response = await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tool,input})});
+  if (!response.ok) throw new Error("Server returned error " + response.status);
+  const data = await response.json();
+  if (!data.answer) throw new Error(data.error || "No answer was returned.");
+  $(outputId).textContent = data.answer;
+ } catch(error) {
+  $(outputId).textContent = "Something went wrong.\n\n" + error.message + "\n\nCheck your internet connection and try again.";
+ } finally { button.disabled = false; button.textContent = originalText; }
+}
+$("generate").addEventListener("click", () => {
+ let brief = $("idea").value.trim();
+ if ($("audience").value.trim()) brief += "\n\nTarget viewer: " + $("audience").value.trim();
+ if ($("style").value.trim()) brief += "\n\nPreferred tone or format: " + $("style").value.trim();
+ callAI($("task").value,brief,"mainOutput","mainResult",$("generate"));
+});
+
+/* COPY AND DOWNLOAD */
+function copyResult(id) {
+ const text = $(id).innerText;
+ if (!text.trim()) { alert("There is nothing to copy yet."); return; }
+ if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => alert("Copied successfully!")).catch(() => fallbackCopy(text));
+ else fallbackCopy(text);
+}
+function fallbackCopy(text) {
+ const area = document.createElement("textarea"); area.value = text; document.body.appendChild(area); area.select();
+ try { document.execCommand("copy"); alert("Copied successfully!"); } catch(error) { alert("Copy failed. Please select and copy the text manually."); }
+ area.remove();
+}
+function downloadResult(id,filename) {
+ const text = $(id).innerText; if (!text.trim()) { alert("There is nothing to download yet."); return; }
+ const blob = new Blob([text],{type:"text/plain;charset=utf-8"}); const url = URL.createObjectURL(blob); const a = document.createElement("a");
+ a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
+}
+
+/* MUSIC STUDIO */
+let selectedGenre = "Jamaican Lovers Rock";
+document.querySelectorAll("#genrePresets button").forEach(button => button.addEventListener("click",() => {
+ document.querySelectorAll("#genrePresets button").forEach(b => b.classList.remove("active")); button.classList.add("active"); selectedGenre = button.dataset.genre;
+}));
+function loadMusic(genre,mood,vocals,language,idea,extra) {
+ selectedGenre = genre;
+ document.querySelectorAll("#genrePresets button").forEach(button => button.classList.toggle("active",button.dataset.genre === genre));
+ $("mood").value = mood; $("vocals").value = vocals; $("language").value = language; $("musicIdea").value = idea; $("musicExtra").value = extra;
+ $("music").scrollIntoView({behavior:"smooth"});
+}
+$("musicGenerate").addEventListener("click",() => {
+ const idea = $("musicIdea").value.trim(); if (!idea) { alert("Tell us what your song is about first."); return; }
+ const prompt = `Create a complete song creation package.
+
+GENRE: ${selectedGenre}
+MOOD: ${$("mood").value}
+VOCALS: ${$("vocals").value}
+LANGUAGE: ${$("language").value || "Choose what best suits the song"}
+SONG IDEA: ${idea}
+ADDITIONAL PREFERENCES: ${$("musicExtra").value || "Use your creative judgement."}
+
+Return two clearly separated sections.
+
+SECTION 1: LYRICS
+Write original, complete, well-structured lyrics with an engaging opening, memorable chorus and coherent verses. Make the words natural and singable. Avoid unnecessary repetition and filler.
+
+SECTION 2: SUNO STYLE OF MUSIC
+Write a separate copy-ready Style of Music prompt describing genre, instrumentation, tempo, production, vocal character and atmosphere.
+
+Do not mix the lyrics and style prompt together.`;
+ callAI("song",prompt,"musicOutput","musicResult",$("musicGenerate"));
+});
+
+/* THUMBNAIL DOWNLOADER */
+$("thumbBtn").addEventListener("click",() => {
+ const input = $("thumbUrl").value.trim(); let id = input;
+ const match = input.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+ if (match) id = match[1];
+ if (!/^[a-zA-Z0-9_-]{11}$/.test(id)) { $("thumbResults").textContent = "Please enter a valid YouTube video URL or 11-character video ID."; return; }
+ const sizes = [["Maximum resolution","maxresdefault"],["High quality","hqdefault"],["Medium quality","mqdefault"],["Standard quality","sddefault"]];
+ $("thumbResults").innerHTML = "";
+ sizes.forEach(item => {
+  const wrapper = document.createElement("div"); wrapper.style.marginBottom = "15px";
+  const title = document.createElement("p"); title.textContent = item[0];
+  const img = document.createElement("img"); img.src = "https://img.youtube.com/vi/" + id + "/" + item[1] + ".jpg"; img.alt = item[0]; img.style.width = "100%"; img.style.borderRadius = "8px";
+  const link = document.createElement("a"); link.href = img.src; link.target = "_blank"; link.rel = "noopener"; link.textContent = "Open image"; link.className = "btn secondary";
+  wrapper.append(title,img,document.createElement("br"),link); $("thumbResults").appendChild(wrapper);
+ });
+});
+
+/* TITLE COUNTER */
+$("titleText").addEventListener("input",() => $("titleCount").textContent = $("titleText").value.length + " characters");
+
+/* HASHTAG GENERATOR */
+$("hashBtn").addEventListener("click",() => {
+ const topic = $("hashTopic").value.trim(); if (!topic) { $("hashOutput").textContent = "Enter a topic first."; return; }
+ const words = topic.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(Boolean);
+ const unique = [...new Set(words)]; const tags = unique.map(word => "#" + word); tags.unshift("#" + unique.join(""));
+ $("hashOutput").textContent = [...new Set(tags)].join(" ");
+});
+
+/* WATCH HOURS CALCULATOR */
+$("whBtn").addEventListener("click",() => {
+ const views = Number($("whViews").value); const minutes = Number($("whMinutes").value || 0); const seconds = Number($("whSeconds").value || 0);
+ if (!Number.isFinite(views) || views < 0 || minutes < 0 || seconds < 0 || seconds > 59) { $("whOutput").textContent = "Enter valid numbers."; return; }
+ const hours = views * (minutes * 60 + seconds) / 3600;
+ $("whOutput").textContent = "Estimated watch time: " + hours.toLocaleString(undefined,{maximumFractionDigits:2}) + " hours";
+});
+
+/* REVENUE ESTIMATOR */
+$("revBtn").addEventListener("click",() => {
+ const views = Number($("revViews").value); const rpm = Number($("revRpm").value);
+ if (!Number.isFinite(views) || !Number.isFinite(rpm) || views < 0 || rpm < 0) { $("revOutput").textContent = "Enter valid numbers."; return; }
+ const revenue = views / 1000 * rpm;
+ $("revOutput").textContent = "Estimated revenue: $" + revenue.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}) + " USD";
+});
+
+/* VIDEO DURATION CALCULATOR */
+$("durBtn").addEventListener("click",() => {
+ const lines = $("durClips").value.trim().split(/\n+/).filter(Boolean); let total = 0;
+ for (const line of lines) {
+  const parts = line.trim().split(":").map(Number);
+  if (parts.some(n => !Number.isFinite(n) || n < 0) || parts.length < 2 || parts.length > 3) { $("durOutput").textContent = "Invalid duration: " + line; return; }
+  if (parts.length === 2) total += parts[0] * 60 + parts[1]; else total += parts[0] * 3600 + parts[1] * 60 + parts[2];
+ }
+ const hours = Math.floor(total / 3600); const minutes = Math.floor((total % 3600) / 60); const seconds = total % 60;
+ $("durOutput").textContent = "Total duration: " + String(hours).padStart(2,"0") + ":" + String(minutes).padStart(2,"0") + ":" + String(seconds).padStart(2,"0");
+});
+
+/* FILE SIZE CONVERTER */
+$("sizeBtn").addEventListener("click",() => {
+ const value = Number($("sizeValue").value); const from = $("sizeFrom").value; const to = $("sizeTo").value;
+ if (!Number.isFinite(value) || value < 0) { $("sizeOutput").textContent = "Enter a valid positive number."; return; }
+ const units = {KB:1,MB:1024,GB:1024**2,TB:1024**3}; const converted = value * units[from] / units[to];
+ $("sizeOutput").textContent = value + " " + from + " = " + converted.toLocaleString(undefined,{maximumFractionDigits:6}) + " " + to;
+});
+
+/* UPLOAD PLANNER */
+function getPlans() { try { return JSON.parse(localStorage.getItem("hightablePlans") || "[]"); } catch(error) { return []; } }
+function renderPlans() {
+ const plans = getPlans(); const output = $("planOutput"); output.innerHTML = "";
+ if (!plans.length) { output.textContent = "No saved plans yet."; return; }
+ plans.forEach((plan,index) => {
+  const item = document.createElement("div"); item.style.padding = "10px 0"; item.style.borderBottom = "1px solid var(--line)";
+  const title = document.createElement("strong"); title.textContent = plan.title;
+  const details = document.createElement("p"); details.textContent = (plan.date || "No date") + " · " + plan.status;
+  const remove = document.createElement("button"); remove.className = "btn danger"; remove.textContent = "Delete"; remove.style.marginTop = "6px";
+  remove.addEventListener("click",() => { const updated = getPlans(); updated.splice(index,1); localStorage.setItem("hightablePlans",JSON.stringify(updated)); renderPlans(); });
+  item.append(title,details,remove); output.appendChild(item);
+ });
+}
+$("planAdd").addEventListener("click",() => {
+ const title = $("planTitle").value.trim(); if (!title) { alert("Enter a video idea first."); return; }
+ const plans = getPlans(); plans.push({title,date:$("planDate").value,status:$("planStatus").value});
+ localStorage.setItem("hightablePlans",JSON.stringify(plans)); $("planTitle").value = ""; renderPlans();
+});
+renderPlans();
+
+/* GUIDES */
+function showGuide(name,button) {
+ document.querySelectorAll(".guide").forEach(guide => guide.classList.remove("active"));
+ const target = $("guide-" + name); if (!target) return; target.classList.add("active");
+ if (button) { document.querySelectorAll(".guide-nav button").forEach(b => b.classList.remove("active")); button.classList.add("active"); }
+ $("learn").scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
