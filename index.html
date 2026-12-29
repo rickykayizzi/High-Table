@@ -21,16 +21,10 @@ footer{border-top:1px solid var(--line);padding:32px 0;margin-top:30px}.footer-i
 @media(max-width:650px){.hero{padding:66px 0 58px}.hero:before{width:100%;opacity:.42;mask-image:linear-gradient(to right,transparent 0%,black 45%)}.form-grid{grid-template-columns:1fr}section{padding:40px 0}.workspace,.card{padding:16px}}
 </style>
 </head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVL65TQS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <body>
 <header><div class="container nav"><a href="#home" class="logo">HIGH<span>TABLE</span></a><button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button></div>
 <nav class="menu" id="menu">
-<a href="#home">Home</a><a href="#start">Start Here</a><a href="#creator">Creator AI</a><a href="#quicktools">Quick Tools</a><a href="#youtube">YouTube Studio</a><a href="#music">Music Studio</a><a href="#movies">Movie Creator School</a><a href="#library">Prompt Library</a><a href="#learn">Learn & Guides</a><a href="#about">About Hightable</a>
+<a href="#home">Home</a><a href="#start">Start Here</a><a href="#creator">Creator AI</a><a href="articles/">Articles</a><a href="#quicktools">Quick Tools</a><a href="#youtube">YouTube Studio</a><a href="#music">Music Studio</a><a href="#movies">Movie Creator School</a><a href="#library">Prompt Library</a><a href="#learn">Learn & Guides</a><a href="#about">About Hightable</a>
 </nav></header>
 
 <main>
@@ -54,6 +48,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;margin-top:30px}.footer-i
 <div class="form-grid"><div><label for="audience">Target viewer (optional)</label><input id="audience" maxlength="250" placeholder="e.g. First-time smartphone buyers"></div><div><label for="style">Tone or format (optional)</label><input id="style" maxlength="250" placeholder="e.g. Friendly, practical, conversational"></div></div>
 <br><button class="btn" id="generate">Generate with Creator Brain</button><div class="result" id="mainResult"><div id="mainOutput"></div><div class="result-actions"><button class="btn secondary" onclick="copyResult('mainOutput')">Copy</button><button class="btn secondary" onclick="downloadResult('mainOutput','hightable-result.txt')">Download</button></div></div>
 </div></div></section>
+
 <section id="quicktools"><div class="container"><div class="section-head"><h2>Quick Creator Tools</h2><p>Small jobs, done instantly in your browser. These tools do not use your AI allowance.</p></div><div class="grid">
 <div class="card"><h3>🖼️ YouTube Thumbnail Downloader</h3><p>Enter a video link or video ID to open available thumbnail sizes.</p><label for="thumbUrl">YouTube video URL or ID</label><input id="thumbUrl" placeholder="https://youtu.be/VIDEO_ID"><button class="btn" style="margin-top:10px" id="thumbBtn">Get Thumbnails</button><div id="thumbResults" class="tool-output"></div></div>
 <div class="card"><h3>🔠 Title Character Counter</h3><p>Check title length and get a quick readability count.</p><label for="titleText">Your video title</label><input id="titleText" maxlength="300" placeholder="Type your title"><div id="titleCount" class="tool-output">0 characters</div></div>
